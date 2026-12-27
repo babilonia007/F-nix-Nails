@@ -471,21 +471,6 @@
             gap: 1.4rem;
         }
 
-        /* Mensaje de horario ocupado */
-        .horario-ocupado-msg {
-            display: none;
-            font-size: 0.65rem;
-            color: #e74c3c;
-            letter-spacing: 0.5px;
-            margin-top: -0.6rem;
-            line-height: 1.4;
-            animation: fadeInBody 0.3s ease both;
-        }
-
-        .horario-ocupado-msg.visible {
-            display: block;
-        }
-
         /* ===== BOTÓN WHATSAPP ===== */
         .btn-confirmar {
             display: flex;
@@ -787,6 +772,7 @@
     <audio id="audio-pies-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798390106/vzoqzcunwc6dhqboccg7.mp3" preload="auto"></audio>
     <audio id="audio-unas-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798390108/r04eoh5xpmggn6qx5b5b.mp3" preload="auto"></audio>
     <audio id="audio-error" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798395096/flul4z3rmq0xf03r6ktx.mp3" preload="auto"></audio>
+    <audio id="audio-ocupado" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798408452/ojeg1llicj4msdt2piqa.mp3" preload="auto"></audio>
 
     <!-- ===== MODAL DE RESERVA ===== -->
     <div class="modal-reserva" id="modal-reserva">
@@ -818,10 +804,6 @@
                     </div>
                 </div>
 
-                <div class="horario-ocupado-msg" id="horario-ocupado-msg">
-                    <i class="fas fa-exclamation-circle"></i> Horario ocupado. Otra cita ya está reservada en ese bloque (3 h). Elige otra hora.
-                </div>
-
                 <div class="modal-campo">
                     <label for="nombre"><i class="fas fa-user"></i> Tu nombre</label>
                     <input type="text" id="nombre" required>
@@ -850,7 +832,7 @@
     <!-- ===== FIREBASE ===== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-        import { getDatabase, ref, get, set, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
+        import { getDatabase, ref, get, set, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD60r1GVqb8VFw2T1tCk_7CDxy6CV3WIPk",
@@ -866,8 +848,7 @@
         const fbApp = initializeApp(firebaseConfig);
         const db = getDatabase(fbApp);
 
-        // Exponer funciones globales
-        window.__firebase = { db, ref, get, set, runTransaction };
+        window.__firebase = { db, ref, get, set, onValue, runTransaction };
         window.dispatchEvent(new Event('firebase-ready'));
     </script>
 
@@ -878,8 +859,9 @@
         const audioPiesDespedida = document.getElementById('audio-pies-despedida');
         const audioUnasDespedida = document.getElementById('audio-unas-despedida');
         const audioError = document.getElementById('audio-error');
+        const audioOcupado = document.getElementById('audio-ocupado');
 
-        const todosLosAudios = [audioPies, audioUnas, audioPiesDespedida, audioUnasDespedida, audioError];
+        const todosLosAudios = [audioPies, audioUnas, audioPiesDespedida, audioUnasDespedida, audioError, audioOcupado];
         todosLosAudios.forEach(a => { a.volume = 1; });
 
         let piesBienvenidaReproducida = false;
@@ -906,6 +888,17 @@
                 try {
                     audio.currentTime = 0;
                     audio.play().catch(() => {});
+                } catch (err) {}
+            }, 30);
+        }
+
+        function reproducirAudioOcupado() {
+            tokenAudio++;
+            detenerTodos();
+            setTimeout(() => {
+                try {
+                    audioOcupado.currentTime = 0;
+                    audioOcupado.play().catch(() => {});
                 } catch (err) {}
             }, 30);
         }
@@ -1028,9 +1021,9 @@
         const campoHora = document.getElementById('hora');
         const campoNombre = document.getElementById('nombre');
         const campoNota = document.getElementById('nota');
-        const msgOcupado = document.getElementById('horario-ocupado-msg');
 
         let horarioOcupado = false;
+        let unsubscribeListener = null;
 
         function abrirModalReserva() {
             tokenAudio++;
@@ -1038,6 +1031,7 @@
             modalReserva.classList.add('activo');
             document.body.style.overflow = 'hidden';
             actualizarEstadoBoton();
+            suscribirFechaSeleccionada();
         }
 
         function cerrarModalReserva() {
@@ -1045,6 +1039,7 @@
             detenerTodos();
             modalReserva.classList.remove('activo');
             document.body.style.overflow = '';
+            desuscribirListener();
         }
 
         modalReserva.addEventListener('click', (e) => {
@@ -1087,72 +1082,100 @@
             });
         });
 
-        // ===== VERIFICAR DISPONIBILIDAD (3 h por cita) =====
-        // Se llama cuando el usuario elige fecha Y hora
-        async function verificarDisponibilidad() {
-            horarioOcupado = false;
-            campoHora.classList.remove('ocupado');
-            msgOcupado.classList.remove('visible');
-
-            if (!campoFecha.value || !campoHora.value) {
-                actualizarEstadoBoton();
-                return;
-            }
-
-            const fb = window.__firebase;
-            if (!fb) {
-                // Firebase no listo aún → asumimos libre
-                actualizarEstadoBoton();
-                return;
-            }
-
-            const { db, ref, get } = fb;
-
-            try {
-                const fecha = campoFecha.value;   // YYYY-MM-DD
-                const hora = campoHora.value;      // HH:MM
-
-                // Convertir a minutos desde medianoche
-                const [h, m] = hora.split(':').map(Number);
-                const inicioMin = h * 60 + m;
-                const finMin = inicioMin + 180; // 3 horas = 180 min
-
-                // Leer todas las reservas de ese día
-                const reservasRef = ref(db, `reservas/${fecha}`);
-                const snapshot = await get(reservasRef);
-
-                if (snapshot.exists()) {
-                    const reservas = snapshot.val();
-                    // reservas es un objeto: { "16:30": {...}, "18:00": {...} }
-                    const horariosOcupados = Object.keys(reservas).map(hh => {
-                        const [rh, rm] = hh.split(':').map(Number);
-                        return rh * 60 + rm;
-                    });
-
-                    // Verificar si hay solapamiento
-                    for (const occInicio of horariosOcupados) {
-                        const occFin = occInicio + 180; // cada reserva ocupa 3 h
-                        // Solapamiento si: inicio < occFin && fin > occInicio
-                        if (inicioMin < occFin && finMin > occInicio) {
-                            horarioOcupado = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (horarioOcupado) {
-                    campoHora.classList.add('ocupado');
-                    msgOcupado.classList.add('visible');
-                }
-
-                actualizarEstadoBoton();
-            } catch (err) {
-                console.warn('Error verificando disponibilidad:', err);
+        // ===== ESCUCHAR FECHA SELECCIONADA EN TIEMPO REAL =====
+        function desuscribirListener() {
+            if (unsubscribeListener) {
+                try { unsubscribeListener(); } catch (err) {}
+                unsubscribeListener = null;
             }
         }
 
-        campoFecha.addEventListener('change', verificarDisponibilidad);
-        campoHora.addEventListener('change', verificarDisponibilidad);
+        function suscribirFechaSeleccionada() {
+            desuscribirListener();
+            if (!campoFecha.value) return;
+
+            const fb = window.__firebase;
+            if (!fb) return;
+
+            const { db, ref, onValue } = fb;
+            const fecha = campoFecha.value;
+
+            try {
+                const reservasRef = ref(db, `reservas/${fecha}`);
+                unsubscribeListener = onValue(reservasRef, (snapshot) => {
+                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
+                });
+            } catch (err) {
+                console.warn('Error suscribiendo:', err);
+            }
+        }
+
+        function verificarDisponibilidadConDatos(reservas) {
+            if (!campoFecha.value || !campoHora.value) {
+                horarioOcupado = false;
+                campoHora.classList.remove('ocupado');
+                actualizarEstadoBoton();
+                return;
+            }
+
+            const hora = campoHora.value;
+            const [h, m] = hora.split(':').map(Number);
+            const inicioMin = h * 60 + m;
+            const finMin = inicioMin + 180;
+
+            const horariosOcupados = Object.keys(reservas || {}).map(hh => {
+                const [rh, rm] = hh.split(':').map(Number);
+                return rh * 60 + rm;
+            });
+
+            let ocupado = false;
+            for (const occInicio of horariosOcupados) {
+                const occFin = occInicio + 180;
+                if (inicioMin < occFin && finMin > occInicio) {
+                    ocupado = true;
+                    break;
+                }
+            }
+
+            const estabaOcupado = horarioOcupado;
+            horarioOcupado = ocupado;
+
+            if (ocupado) {
+                campoHora.classList.add('ocupado');
+                // 🔊 Si acaba de ocuparse en tiempo real (mientras el usuario tenía el modal abierto)
+                if (!estabaOcupado) {
+                    reproducirAudioOcupado();
+                }
+            } else {
+                campoHora.classList.remove('ocupado');
+            }
+
+            actualizarEstadoBoton();
+        }
+
+        // Cuando cambia la fecha → desuscribir la anterior y suscribir la nueva
+        campoFecha.addEventListener('change', () => {
+            suscribirFechaSeleccionada();
+            // Verificar inmediatamente con la hora actual si existe
+            const fb = window.__firebase;
+            if (fb && campoFecha.value) {
+                const { db, ref, get } = fb;
+                get(ref(db, `reservas/${campoFecha.value}`)).then(snapshot => {
+                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
+                }).catch(() => {});
+            }
+        });
+
+        campoHora.addEventListener('change', () => {
+            // Re-verificar con los datos actuales (si hay listener, ya tiene los últimos datos)
+            const fb = window.__firebase;
+            if (fb && campoFecha.value) {
+                const { db, ref, get } = fb;
+                get(ref(db, `reservas/${campoFecha.value}`)).then(snapshot => {
+                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
+                }).catch(() => {});
+            }
+        });
 
         // ===== RESERVA POR WHATSAPP =====
         const TELEFONO = '50239719064';
@@ -1205,20 +1228,18 @@
                 return;
             }
 
-            // Verificar horario ocupado antes de enviar
+            // Si ya está marcado como ocupado → suena el audio de ocupado
             if (horarioOcupado) {
                 btnConfirmar.classList.remove('shake');
                 void btnConfirmar.offsetWidth;
                 btnConfirmar.classList.add('shake');
                 setTimeout(() => btnConfirmar.classList.remove('shake'), 400);
-                reproducirError();
+                reproducirAudioOcupado();
                 return;
             }
 
-            // Re-verificar en tiempo real con Firebase antes de guardar
             const fb = window.__firebase;
             if (!fb) {
-                // Sin Firebase, solo enviamos
                 enviarWhatsApp();
                 return;
             }
@@ -1229,7 +1250,6 @@
                 const hora = campoHora.value;
                 const slotRef = ref(db, `reservas/${fecha}/${hora}`);
 
-                // Transacción atómica: verifica si el slot está libre y lo ocupa
                 let exito = false;
                 await runTransaction(slotRef, (currentData) => {
                     if (currentData === null) {
@@ -1241,28 +1261,24 @@
                             creado: Date.now()
                         };
                     } else {
-                        // Ya existe → no escribir
                         exito = false;
-                        return; // abortar
+                        return;
                     }
                 });
 
                 if (!exito) {
-                    // El horario se ocupó justo antes de enviar
                     horarioOcupado = true;
                     campoHora.classList.add('ocupado');
-                    msgOcupado.classList.add('visible');
                     actualizarEstadoBoton();
                     btnConfirmar.classList.remove('shake');
                     void btnConfirmar.offsetWidth;
                     btnConfirmar.classList.add('shake');
                     setTimeout(() => btnConfirmar.classList.remove('shake'), 400);
-                    reproducirError();
+                    reproducirAudioOcupado();
                     return;
                 }
             } catch (err) {
                 console.warn('Error guardando reserva:', err);
-                // Aún así enviamos por WhatsApp
             }
 
             enviarWhatsApp();
@@ -1295,6 +1311,11 @@
 
             cerrarModalReserva();
         }
+
+        // Esperar a que Firebase esté listo
+        window.addEventListener('firebase-ready', () => {
+            console.log('Firebase listo ✅');
+        });
     </script>
 
 </body>
