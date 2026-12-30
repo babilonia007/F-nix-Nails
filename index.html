@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
     <title>Fénix Nails | Catálogo</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -52,6 +54,10 @@
             --rosa-suave: #d4a5b8;
             --rosa-claro: #e8c5d4;
             --rosa-oscuro: #8a4a63;
+            --verde: #25d366;
+            --rojo: #e74c3c;
+            --naranja: #e67e22;
+            --azul: #5dade2;
         }
 
         .container {
@@ -154,7 +160,7 @@
             max-height: 0;
             overflow: hidden;
             opacity: 0;
-            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
         }
 
         .folder.open { opacity: 1; }
@@ -165,12 +171,8 @@
             border-radius: 18px;
             padding: 1.6rem;
             width: 100%;
-            max-height: 70vh;
-            overflow-y: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            overflow: hidden;
         }
-        .folder-body-inner::-webkit-scrollbar { display: none; }
 
         .galeria {
             display: grid;
@@ -207,10 +209,7 @@
 
         .galeria.una-sola .foto-card { max-width: min(100%, 380px); }
 
-        .foto-card:hover {
-            transform: translateY(-6px) scale(1.02);
-        }
-
+        .foto-card:hover { transform: translateY(-6px) scale(1.02); }
         .foto-card:active { transform: translateY(-3px) scale(0.99); }
 
         .foto-card img {
@@ -219,13 +218,9 @@
             object-fit: cover;
             display: block;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            filter: grayscale(15%) brightness(0.9) contrast(1.1);
         }
 
-        .foto-card:hover img {
-            transform: scale(1.06);
-            filter: grayscale(0%) brightness(1.0) contrast(1.15);
-        }
+        .foto-card:hover img { transform: scale(1.06); }
 
         .btn-reserva {
             display: inline-flex;
@@ -271,10 +266,7 @@
             transform: translateY(-2px);
         }
 
-        .btn-reserva:hover i {
-            color: var(--blanco);
-        }
-
+        .btn-reserva:hover i { color: var(--blanco); }
         .btn-reserva:active { transform: translateY(0) scale(0.98); }
 
         .modal-reserva {
@@ -289,13 +281,9 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.16s ease-out;
-            contain: layout style paint;
         }
 
-        .modal-reserva.activo {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal-reserva.activo { opacity: 1; pointer-events: auto; }
 
         .modal-contenido {
             width: 100%;
@@ -339,10 +327,7 @@
             z-index: 10;
         }
 
-        .modal-cerrar:hover {
-            color: var(--blanco);
-            transform: rotate(90deg);
-        }
+        .modal-cerrar:hover { color: var(--blanco); transform: rotate(90deg); }
 
         .modal-form {
             display: flex;
@@ -356,6 +341,31 @@
             flex-direction: column;
             gap: 0.25rem;
             position: relative;
+            padding: 0.4rem;
+            margin: -0.4rem;
+            border-radius: 10px;
+            transition: box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        /* ===== ENCABEZADO CON BORDE ROJO CUANDO EL HORARIO PASÓ ===== */
+        .modal-campo.campo-hora-pasado {
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.85),
+                        0 0 18px rgba(231, 76, 60, 0.55),
+                        inset 0 0 12px rgba(231, 76, 60, 0.15);
+            background: rgba(231, 76, 60, 0.06);
+            animation: pulsoBordeRojo 1.2s ease-in-out infinite;
+        }
+        @keyframes pulsoBordeRojo {
+            0%, 100% {
+                box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.85),
+                            0 0 18px rgba(231, 76, 60, 0.55),
+                            inset 0 0 12px rgba(231, 76, 60, 0.15);
+            }
+            50% {
+                box-shadow: 0 0 0 3px rgba(231, 76, 60, 1),
+                            0 0 28px rgba(231, 76, 60, 0.85),
+                            inset 0 0 18px rgba(231, 76, 60, 0.25);
+            }
         }
 
         .modal-campo label {
@@ -375,8 +385,29 @@
             opacity: 0.8;
         }
 
-        .modal-campo input,
-        .modal-campo select {
+        .modal-campo label .opcional {
+            font-size: 0.5rem;
+            color: var(--gris-oscuro);
+            letter-spacing: 1.5px;
+            font-style: italic;
+            text-transform: none;
+            margin-left: 2px;
+        }
+
+        .modal-campo .contador-chars {
+            position: absolute;
+            right: 0;
+            top: 0;
+            font-size: 0.5rem;
+            letter-spacing: 1px;
+            color: var(--gris-oscuro);
+            font-weight: 300;
+            transition: color 0.2s ease;
+        }
+        .modal-campo .contador-chars.cerca { color: var(--naranja); }
+        .modal-campo .contador-chars.lleno { color: var(--rojo); }
+
+        .modal-campo input[type="text"] {
             background: transparent;
             border: none;
             border-bottom: 1px solid rgba(255, 255, 255, 0.18);
@@ -395,75 +426,372 @@
             appearance: none;
         }
 
-        .modal-campo input:hover,
-        .modal-campo select:hover {
-            border-bottom-color: rgba(255, 255, 255, 0.3);
-        }
+        .modal-campo input[type="text"]:hover { border-bottom-color: rgba(255, 255, 255, 0.3); }
+        .modal-campo input[type="text"]:focus { border-bottom-color: var(--rosa-suave); }
+        .modal-campo input[type="text"].falta { border-bottom-color: var(--rojo); }
+        .modal-campo input[type="text"].confirmado { border-bottom-color: var(--verde); }
+        .modal-campo input[type="text"]::placeholder { color: transparent; }
 
-        .modal-campo input:focus,
-        .modal-campo select:focus {
-            border-bottom-color: var(--rosa-suave);
+        .modal-campo .error-msg {
+            font-size: 0.55rem;
+            color: var(--rojo);
+            letter-spacing: 0.5px;
+            margin-top: 0.15rem;
+            display: none;
+            animation: fadeInError 0.2s ease;
         }
-
-        .modal-campo input.falta,
-        .modal-campo select.falta,
-        .modal-campo input.ocupado,
-        .modal-campo select.ocupado {
-            border-bottom-color: #e74c3c;
-        }
-
-        .modal-campo input.confirmado,
-        .modal-campo select.confirmado {
-            border-bottom-color: #25d366;
-        }
-
-        .modal-campo input::placeholder { color: transparent; }
-
-        .modal-campo input[type="date"],
-        .modal-campo input[type="time"] {
-            color-scheme: dark;
-            cursor: pointer;
-        }
-
-        .modal-campo input[type="date"]::-webkit-calendar-picker-indicator,
-        .modal-campo input[type="time"]::-webkit-calendar-picker-indicator {
-            opacity: 0;
-            cursor: pointer;
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            inset: 0;
-            margin: 0;
-            padding: 0;
-        }
-
-        .modal-campo input[type="date"]:not(:focus):not(:valid),
-        .modal-campo input[type="time"]:not(:focus):not(:valid) {
-            color: transparent;
-        }
-
-        .modal-campo input[type="date"]:valid,
-        .modal-campo input[type="time"]:valid {
-            color: var(--blanco);
-        }
-
-        .modal-campo select {
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%238a8a8a' stroke-width='1.2' fill='none' stroke-linecap='round'/></svg>");
-            background-repeat: no-repeat;
-            background-position: right 2px center;
-            padding-right: 20px;
-            cursor: pointer;
-        }
-
-        .modal-campo select option {
-            background: #0c0c0c;
-            color: var(--blanco);
-        }
+        .modal-campo .error-msg.visible { display: block; }
+        @keyframes fadeInError { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
 
         .modal-fila {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1.4rem;
+        }
+
+        .selector-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.4rem 0 0.45rem;
+            color: var(--blanco);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color 0.2s ease;
+            position: relative;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .selector-btn:hover { border-bottom-color: rgba(255, 255, 255, 0.3); }
+        .selector-btn:focus { outline: none; border-bottom-color: var(--rosa-suave); }
+        .selector-btn.falta { border-bottom-color: var(--rojo); }
+        .selector-btn.confirmado { border-bottom-color: var(--verde); }
+        .selector-btn .selector-valor { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .selector-btn .selector-valor.placeholder { color: var(--gris-oscuro); }
+        .selector-btn i.fa-chevron-down {
+            font-size: 0.65rem;
+            color: var(--gris-suave);
+            transition: transform 0.3s ease;
+        }
+        .selector-btn.abierto i.fa-chevron-down { transform: rotate(180deg); }
+
+        .selector-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 4px;
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.18s ease-out, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+        .selector-panel.abierto {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .selector-servicio-panel {
+            padding: 0.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .selector-servicio-item {
+            display: flex;
+            align-items: center;
+            padding: 0.95rem 1.1rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+        }
+        .selector-servicio-item:hover {
+            border-color: rgba(212, 165, 184, 0.4);
+            background: rgba(212, 165, 184, 0.05);
+        }
+        .selector-servicio-item.activo {
+            background: var(--blanco);
+            border-color: var(--blanco);
+        }
+        .selector-servicio-item .info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .selector-servicio-item .nombre-serv {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--blanco);
+            letter-spacing: 0.5px;
+        }
+        .selector-servicio-item.activo .nombre-serv { color: var(--negro-puro); }
+
+        .selector-fecha-panel { padding: 0.9rem 0.8rem; }
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.7rem;
+            padding: 0 0.3rem;
+        }
+        .cal-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--blanco);
+            letter-spacing: 1.5px;
+            text-transform: capitalize;
+        }
+        .cal-nav {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--gris-suave);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            transition: all 0.2s ease;
+        }
+        .cal-nav:hover:not(:disabled) {
+            border-color: var(--gris-suave);
+            color: var(--blanco);
+        }
+        .cal-nav:disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+        .cal-dias-semana {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 0.4rem;
+        }
+        .cal-dia-semana {
+            text-align: center;
+            font-size: 0.55rem;
+            letter-spacing: 1px;
+            color: var(--gris-oscuro);
+            text-transform: uppercase;
+            padding: 0.25rem 0;
+            font-weight: 400;
+        }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+        .cal-dia {
+            aspect-ratio: 1;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            color: var(--blanco);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        .cal-dia.vacio { cursor: default; pointer-events: none; }
+        .cal-dia:hover:not(:disabled):not(.seleccionado) {
+            border-color: rgba(212, 165, 184, 0.5);
+            background: rgba(212, 165, 184, 0.08);
+        }
+        .cal-dia:disabled {
+            color: var(--gris-oscuro);
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+        .cal-dia.no-laborable {
+            color: var(--gris-oscuro);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .cal-dia.hoy {
+            border-color: var(--rosa-suave);
+            color: var(--rosa-claro);
+        }
+        .cal-dia.seleccionado {
+            background: var(--blanco);
+            color: var(--negro-puro);
+            font-weight: 500;
+            border-color: var(--blanco);
+        }
+        .cal-dia.seleccionado:hover {
+            background: var(--blanco);
+            color: var(--negro-puro);
+        }
+        .cal-dia.ocupado::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--rojo);
+        }
+        .cal-dia.seleccionado.ocupado::after {
+            background: var(--negro-puro);
+        }
+
+        .selector-hora-panel { padding: 0.7rem; }
+        .hora-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.4rem;
+            border-radius: 12px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+            border: 1px solid transparent;
+            padding: 0;
+        }
+
+        /* ===== SOLO EN MODO CAMBIO SIN CITAS: BLOQUE ROJO CON REJILLAS ROJAS ===== */
+        .hora-grid.sin-citas {
+            background-color: rgba(231, 76, 60, 0.10);
+            background-image:
+                linear-gradient(rgba(231, 76, 60, 0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(231, 76, 60, 0.18) 1px, transparent 1px);
+            background-size: 14px 14px;
+            border: 1px solid rgba(231, 76, 60, 0.9);
+            padding: 0.6rem;
+            min-height: 88px;
+        }
+
+        .hora-slot {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: var(--blanco);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            padding: 0.7rem 0.3rem 0.6rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            letter-spacing: 0.3px;
+            position: relative;
+            text-align: center;
+        }
+        .hora-slot:hover:not(.ocupado):not(.seleccionado):not(.pasado):not(.en-curso) {
+            border-color: rgba(212, 165, 184, 0.5);
+            background: rgba(212, 165, 184, 0.08);
+        }
+        .hora-slot.seleccionado {
+            background: var(--blanco);
+            border-color: var(--blanco);
+            color: var(--negro-puro);
+            font-weight: 500;
+        }
+        .hora-slot.ocupado {
+            color: var(--gris-oscuro);
+            opacity: 0.45;
+            text-decoration: line-through;
+            cursor: not-allowed;
+            border-color: rgba(255, 255, 255, 0.04);
+        }
+        .hora-slot.ocupado:hover {
+            border-color: rgba(255, 255, 255, 0.04);
+            background: transparent;
+        }
+        .hora-slot.ocupado-tocado {
+            border-color: var(--rojo) !important;
+            color: var(--rojo) !important;
+            background: rgba(231, 76, 60, 0.18) !important;
+            opacity: 1 !important;
+            text-decoration: line-through;
+            animation: shake 0.45s ease;
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.25);
+        }
+        .hora-slot.pasado {
+            color: var(--gris-oscuro);
+            opacity: 0.3;
+            cursor: not-allowed;
+            border-color: rgba(255, 255, 255, 0.04);
+            text-decoration: line-through;
+        }
+        .hora-slot.en-curso {
+            border-color: var(--azul);
+            color: var(--azul);
+            background: rgba(93, 173, 226, 0.12);
+            box-shadow: 0 0 0 2px rgba(93, 173, 226, 0.35);
+            position: relative;
+            font-weight: 500;
+        }
+        .hora-slot.en-curso::before {
+            content: 'EN CURSO';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.4rem;
+            letter-spacing: 1px;
+            background: var(--azul);
+            color: var(--negro-puro);
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* ===== SLOT DE LA RESERVA ORIGINAL (NO RE-ELEGIBLE) ===== */
+        .hora-slot.reserva-original {
+            color: var(--gris-oscuro);
+            opacity: 0.35;
+            cursor: not-allowed;
+            border-color: rgba(255, 255, 255, 0.04);
+            text-decoration: line-through;
+            position: relative;
+        }
+        .hora-slot.reserva-original::after {
+            content: 'ACTUAL';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.38rem;
+            letter-spacing: 1px;
+            background: var(--gris-oscuro);
+            color: var(--negro-puro);
+            padding: 1px 4px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        .hora-sin-slots {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 0.65rem;
+            color: var(--gris-suave);
+            padding: 1rem 0.5rem;
+            letter-spacing: 1px;
+            font-style: italic;
         }
 
         .btn-confirmar {
@@ -478,8 +806,8 @@
             height: 54px;
             margin: 1.6rem auto 0;
             transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-            border: 1px solid #e74c3c;
-            color: #e74c3c;
+            border: 1px solid var(--rojo);
+            color: var(--rojo);
             cursor: pointer;
             position: relative;
             font-family: 'Poppins', sans-serif;
@@ -487,39 +815,39 @@
 
         .btn-confirmar i {
             font-size: 1.5rem;
-            color: #e74c3c;
+            color: var(--rojo);
             transition: color 0.2s ease;
         }
 
         .btn-confirmar:hover {
-            background: #e74c3c;
-            border-color: #e74c3c;
+            background: var(--rojo);
+            border-color: var(--rojo);
             transform: scale(1.05);
         }
 
-        .btn-confirmar:hover i {
-            color: var(--negro-puro);
-        }
-
+        .btn-confirmar:hover i { color: var(--negro-puro); }
         .btn-confirmar:active { transform: scale(0.98); }
 
         .btn-confirmar.completo {
             border-color: rgba(37, 211, 102, 0.55);
-            color: #25d366;
+            color: var(--verde);
         }
 
-        .btn-confirmar.completo i {
-            color: #25d366;
-        }
+        .btn-confirmar.completo i { color: var(--verde); }
 
         .btn-confirmar.completo:hover {
-            background: #25d366;
-            border-color: #25d366;
+            background: var(--verde);
+            border-color: var(--verde);
         }
 
-        .btn-confirmar.completo:hover i {
-            color: var(--negro-puro);
+        .btn-confirmar.completo:hover i { color: var(--negro-puro); }
+
+        .btn-confirmar.loading {
+            pointer-events: none;
+            opacity: 0.6;
         }
+        .btn-confirmar.loading i { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -529,9 +857,7 @@
             80% { transform: translateX(4px); }
         }
 
-        .btn-confirmar.shake {
-            animation: shake 0.35s ease;
-        }
+        .btn-confirmar.shake { animation: shake 0.35s ease; }
 
         .visor {
             position: fixed;
@@ -545,13 +871,9 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.16s ease-out;
-            contain: layout style paint;
         }
 
-        .visor.activo {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .visor.activo { opacity: 1; pointer-events: auto; }
 
         .visor img {
             max-width: 92vw;
@@ -609,11 +931,7 @@
             z-index: 1000;
         }
 
-        .visor .nav:hover {
-            background: var(--blanco);
-            color: var(--negro-puro);
-        }
-
+        .visor .nav:hover { background: var(--blanco); color: var(--negro-puro); }
         .visor .nav.anterior { left: 20px; }
         .visor .nav.siguiente { right: 20px; }
 
@@ -630,6 +948,313 @@
             padding: 0.3rem 1rem;
             border-radius: 30px;
             border: 1px solid var(--gris-oscuro);
+        }
+
+        .modal-mis-reservas {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 1150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.16s ease-out;
+        }
+        .modal-mis-reservas.activo { opacity: 1; pointer-events: auto; }
+        .mis-reservas-contenido {
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 2.2rem 1.8rem 1.8rem;
+            transform: translate3d(0, 10px, 0);
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease-out;
+            position: relative;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .mis-reservas-contenido::-webkit-scrollbar { display: none; }
+        .modal-mis-reservas.activo .mis-reservas-contenido {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+        .mis-reservas-titulo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blanco);
+            text-align: center;
+            margin-bottom: 1.4rem;
+        }
+        .mis-reservas-vacio {
+            text-align: center;
+            color: var(--gris-suave);
+            font-size: 0.75rem;
+            padding: 2rem 1rem;
+            letter-spacing: 1px;
+        }
+        .mis-reservas-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .mis-reservas-item .mr-fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+        .mis-reservas-item .mr-label {
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gris-suave);
+        }
+        .mis-reservas-item .mr-valor {
+            font-size: 0.78rem;
+            color: var(--blanco);
+            font-weight: 300;
+            text-align: right;
+        }
+        .mis-reservas-item .mr-servicio {
+            font-size: 0.85rem;
+            color: var(--rosa-claro);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+        .mr-botones {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+        .mr-btn {
+            flex: 1;
+            padding: 0.5rem 0.6rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid;
+            font-weight: 400;
+            background: transparent;
+        }
+        .mr-btn.cambiar {
+            border-color: var(--azul);
+            color: var(--azul);
+        }
+        .mr-btn.cambiar:hover {
+            background: var(--azul);
+            color: var(--negro-puro);
+        }
+        .mr-btn.cancelar {
+            border-color: var(--rojo);
+            color: var(--rojo);
+        }
+        .mr-btn.cancelar:hover {
+            background: var(--rojo);
+            color: var(--negro-puro);
+        }
+        .mr-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1300;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+            width: min(90vw, 380px);
+        }
+        .toast {
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 3px solid var(--rosa-suave);
+            border-radius: 12px;
+            padding: 0.85rem 2.4rem 0.85rem 1.1rem;
+            color: var(--blanco);
+            font-size: 0.78rem;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: toastIn 0.3s ease forwards;
+            pointer-events: auto;
+            position: relative;
+        }
+        .toast.exito { border-left-color: var(--verde); }
+        .toast.error { border-left-color: var(--rojo); }
+        .toast.info { border-left-color: var(--azul); }
+        .toast.saliendo { animation: toastOut 0.25s ease forwards; }
+        .toast-cerrar {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--gris-suave);
+            cursor: pointer;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+        .toast-cerrar:hover { color: var(--blanco); }
+        @keyframes toastIn { to { opacity: 1; transform: translateY(0); } }
+        @keyframes toastOut { to { opacity: 0; transform: translateY(20px); } }
+
+        .btn-mis-reservas {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gris-suave);
+            background: transparent;
+            border: 1px solid var(--gris-oscuro);
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 0.8rem;
+        }
+        .btn-mis-reservas:hover {
+            color: var(--blanco);
+            border-color: var(--blanco);
+            transform: translateY(-2px);
+        }
+        .btn-mis-reservas .badge {
+            background: var(--rosa-suave);
+            color: var(--negro-puro);
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            font-size: 0.55rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            font-weight: 600;
+        }
+
+        .modal-confirm {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 1250;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.16s ease-out;
+        }
+        .modal-confirm.activo { opacity: 1; pointer-events: auto; }
+        .modal-confirm-content {
+            width: 100%;
+            max-width: 360px;
+            background: #0c0c0c;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 1.8rem 1.6rem 1.4rem;
+            transform: translate3d(0, 10px, 0);
+            opacity: 0;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease-out;
+            position: relative;
+            text-align: center;
+        }
+        .modal-confirm.activo .modal-confirm-content {
+            transform: translate3d(0, 0, 0);
+            opacity: 1;
+        }
+        .modal-confirm-titulo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blanco);
+            margin-bottom: 0.8rem;
+        }
+        .modal-confirm-msg {
+            font-size: 0.75rem;
+            color: var(--gris-suave);
+            margin-bottom: 1.4rem;
+            line-height: 1.5;
+        }
+        .modal-confirm-btns {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .modal-confirm-btn {
+            flex: 1;
+            padding: 0.65rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid;
+            background: transparent;
+            font-weight: 400;
+        }
+        .modal-confirm-btn.cancelar {
+            border-color: var(--gris-oscuro);
+            color: var(--gris-suave);
+        }
+        .modal-confirm-btn.cancelar:hover {
+            border-color: var(--gris-suave);
+            color: var(--blanco);
+        }
+        .modal-confirm-btn.confirmar {
+            border-color: var(--rojo);
+            color: var(--rojo);
+        }
+        .modal-confirm-btn.confirmar:hover {
+            background: var(--rojo);
+            color: var(--negro-puro);
+        }
+        .modal-confirm-btn.confirmar.verde {
+            border-color: var(--verde);
+            color: var(--verde);
+        }
+        .modal-confirm-btn.confirmar.verde:hover {
+            background: var(--verde);
+            color: var(--negro-puro);
         }
 
         footer {
@@ -675,7 +1300,7 @@
             .container { padding: 1rem 1rem 1.5rem; }
             .tabs-bar { gap: 0.5rem; margin-bottom: 1.4rem; }
             .tab-btn { padding: 0.6rem 1.4rem; font-size: 0.8rem; letter-spacing: 2px; }
-            .folder-body-inner { padding: 1rem; border-radius: 14px; max-height: 60vh; }
+            .folder-body-inner { padding: 1rem; border-radius: 14px; }
             .galeria { grid-template-columns: 1fr; justify-items: center; }
             .foto-card { max-width: 100%; }
             .visor { padding: 1rem; }
@@ -684,11 +1309,12 @@
             .visor .nav.siguiente { right: 8px; }
             .visor .cerrar { width: 40px; height: 40px; }
             footer .footer-logo { font-size: 1.9rem; }
-            .modal-contenido { padding: 2rem 1.6rem 1.8rem; border-radius: 16px; }
+            .modal-contenido, .mis-reservas-contenido { padding: 2rem 1.6rem 1.8rem; border-radius: 16px; }
             .modal-form { gap: 1.2rem; }
             .modal-fila { grid-template-columns: 1fr; gap: 1.2rem; }
             .btn-confirmar { width: 50px; height: 50px; }
             .btn-confirmar i { font-size: 1.35rem; }
+            .hora-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -705,26 +1331,15 @@
     <div class="container">
 
         <div class="tabs-bar">
-            <button class="tab-btn" data-target="folder-pies" onclick="activarTab('folder-pies')">
-                <i class="fas fa-chevron-down"></i> Pies
-            </button>
-            <button class="tab-btn" data-target="folder-unas" onclick="activarTab('folder-unas')">
+            <button class="tab-btn" data-target="folder-unas">
                 <i class="fas fa-chevron-down"></i> Uñas
+            </button>
+            <button class="tab-btn" data-target="folder-pies">
+                <i class="fas fa-chevron-down"></i> Pies
             </button>
         </div>
 
         <div class="folders-wrapper">
-
-            <div class="folder" id="folder-pies">
-                <div class="folder-body-inner">
-                    <div class="galeria una-sola" data-grupo="pies">
-                        <div class="foto-card">
-                            <img src="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798326594/dyiskbjwkno63y9vbcu9.jpg" alt="Diseño de uñas para pies" crossorigin="anonymous">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div class="folder" id="folder-unas">
                 <div class="folder-body-inner">
                     <div class="galeria" data-grupo="unas">
@@ -737,13 +1352,25 @@
                         <div class="foto-card">
                             <img src="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798326590/zdntksbsqrzvsdwseqlh.jpg" alt="Diseño de uñas 3" crossorigin="anonymous">
                         </div>
+                        <div class="foto-card">
+                            <img src="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798591618/onn7rqemzl6ga0b8cnle.jpg" alt="Diseño de uñas 4" crossorigin="anonymous">
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <div class="folder" id="folder-pies">
+                <div class="folder-body-inner">
+                    <div class="galeria una-sola" data-grupo="pies">
+                        <div class="foto-card">
+                            <img src="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798326594/dyiskbjwkno63y9vbcu9.jpg" alt="Diseño de uñas para pies" crossorigin="anonymous">
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <button type="button" class="btn-reserva" onclick="abrirModalReserva()">
+        <button type="button" class="btn-reserva" id="btn-abrir-reserva">
             <i class="fab fa-whatsapp"></i> Reserva tu cita
         </button>
 
@@ -757,55 +1384,143 @@
             <a href="https://www.facebook.com/share/1NnryZd2ug/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="https://www.tiktok.com/@elicitaa011" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         </div>
+
+        <div>
+            <button type="button" class="btn-mis-reservas" id="btn-mis-reservas">
+                <i class="fas fa-calendar-check"></i> Mis reservas
+                <span class="badge" id="badge-reservas" style="display:none;">0</span>
+            </button>
+        </div>
     </footer>
 
     <!-- ===== AUDIOS ===== -->
-    <audio id="audio-pies" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798387448/xkwo7muqcqvllswtnsik.mp3" preload="auto"></audio>
-    <audio id="audio-unas" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798388615/tpuxtiwyxebpzfswftug.mp3" preload="auto"></audio>
-    <audio id="audio-pies-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798390106/vzoqzcunwc6dhqboccg7.mp3" preload="auto"></audio>
-    <audio id="audio-unas-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798390108/r04eoh5xpmggn6qx5b5b.mp3" preload="auto"></audio>
-    <audio id="audio-error" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798395096/flul4z3rmq0xf03r6ktx.mp3" preload="auto"></audio>
-    <audio id="audio-ocupado" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798408452/ojeg1llicj4msdt2piqa.mp3" preload="auto"></audio>
-    <audio id="audio-confirmacion" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798417567/icdobxuqkkwsifzcvnje.mp3" preload="auto"></audio>
+    <audio id="audio-pies" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496357/g2kzmka7d5sqwilbtzu7.mp3" preload="metadata"></audio>
+    <audio id="audio-unas" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496362/aglbwsmzmc1vqxfzlora.mp3" preload="metadata"></audio>
+    <audio id="audio-pies-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496358/abit1fqzipynrt8qyubn.mp3" preload="metadata"></audio>
+    <audio id="audio-unas-despedida" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496358/jfrnxcb5szypx40bbveo.mp3" preload="metadata"></audio>
+    <audio id="audio-ocupado" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798408452/ojeg1llicj4msdt2piqa.mp3" preload="metadata"></audio>
+    <audio id="audio-confirmacion" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798417567/icdobxuqkkwsifzcvnje.mp3" preload="metadata"></audio>
 
-    <!-- ===== MODAL DE RESERVA ===== -->
-    <div class="modal-reserva" id="modal-reserva">
+    <audio id="audio-horario-paso" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496359/dlfq7rah6st3vp7s00sm.mp3" preload="metadata"></audio>
+    <audio id="audio-nueva-hora" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496362/m0oa1tjomsu3se3fknsf.mp3" preload="metadata"></audio>
+    <audio id="audio-elige-servicio" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496365/y8yaqysg6lyqkh4jpnmz.mp3" preload="metadata"></audio>
+    <audio id="audio-muchas-reservas" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798496368/prta7lq0tlhqdqeezqh6.mp3" preload="metadata"></audio>
+    <audio id="audio-elige-fecha" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798497204/dypyfhzlp4lt1xztpdol.mp3" preload="metadata"></audio>
+    <audio id="audio-sin-citas" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798524818/qducokljopoyrmz6lzls.mp3" preload="metadata"></audio>
+    <audio id="audio-error" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798395096/flul4z3rmq0xf03r6ktx.mp3" preload="metadata"></audio>
+    <audio id="audio-cita-modificada" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798578947/tj3bqwmtzbwzlyipmtd4.mp3" preload="metadata"></audio>
+
+    <!-- AUDIO: cita actual (reserva original en modo cambio) -->
+    <audio id="audio-reserva-actual" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798587036/rkkvfxwc1rzwjewsuxix.mp3" preload="metadata"></audio>
+
+    <!-- AUDIO: sin citas SOLO en modo cambio -->
+    <audio id="audio-sin-citas-cambio" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798587088/gcyfi7qqlaoq9nn0xx0j.mp3" preload="metadata"></audio>
+
+    <!-- AUDIO: reserva cancelada -->
+    <audio id="audio-reserva-cancelada" src="https://res.cloudinary.com/dymmyqlfw/video/upload/v1798591510/xohsy4fn6ctdkdmhn1xh.mp3" preload="metadata"></audio>
+
+    <div class="modal-reserva" id="modal-reserva" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
         <div class="modal-contenido">
-            <button type="button" class="modal-cerrar" onclick="cerrarModalReserva()" aria-label="Cerrar">
+            <button type="button" class="modal-cerrar" id="btn-cerrar-modal" aria-label="Cerrar">
                 <i class="fas fa-times"></i>
             </button>
 
-            <form id="form-reserva" class="modal-form" onsubmit="confirmarCita(event)" novalidate>
+            <h2 id="modal-titulo" style="font-family:'Playfair Display',serif;font-weight:400;font-size:1rem;letter-spacing:3px;text-transform:uppercase;color:#fff;text-align:center;margin-bottom:1.2rem;">Reserva tu cita</h2>
+
+            <form id="form-reserva" class="modal-form" novalidate>
+
+                <div class="modal-campo" id="campo-servicio">
+                    <label><i class="fas fa-hand-sparkles"></i> Servicio</label>
+                    <button type="button" class="selector-btn" id="selector-servicio-btn" aria-haspopup="listbox" aria-expanded="false">
+                        <span class="selector-valor placeholder" id="selector-servicio-valor">Selecciona un servicio</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="selector-panel selector-servicio-panel" id="selector-servicio-panel" role="listbox">
+                        <button type="button" class="selector-servicio-item" data-value="Uñas">
+                            <span class="info"><span class="nombre-serv">Uñas</span></span>
+                        </button>
+                        <button type="button" class="selector-servicio-item" data-value="Pies">
+                            <span class="info"><span class="nombre-serv">Pies</span></span>
+                        </button>
+                    </div>
+                    <span class="error-msg" id="error-servicio"></span>
+                </div>
+
+                <div class="modal-fila">
+                    <div class="modal-campo" id="campo-fecha">
+                        <label><i class="fas fa-calendar-day"></i> Fecha</label>
+                        <button type="button" class="selector-btn" id="selector-fecha-btn" aria-haspopup="dialog" aria-expanded="false">
+                            <span class="selector-valor placeholder" id="selector-fecha-valor">Elige un día</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="selector-panel selector-fecha-panel" id="selector-fecha-panel" role="dialog" aria-label="Calendario">
+                            <div class="cal-header">
+                                <button type="button" class="cal-nav" id="cal-prev" aria-label="Mes anterior"><i class="fas fa-chevron-left"></i></button>
+                                <div class="cal-titulo" id="cal-titulo">—</div>
+                                <button type="button" class="cal-nav" id="cal-next" aria-label="Mes siguiente"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="cal-dias-semana">
+                                <div class="cal-dia-semana">L</div>
+                                <div class="cal-dia-semana">M</div>
+                                <div class="cal-dia-semana">M</div>
+                                <div class="cal-dia-semana">J</div>
+                                <div class="cal-dia-semana">V</div>
+                                <div class="cal-dia-semana">S</div>
+                                <div class="cal-dia-semana">D</div>
+                            </div>
+                            <div class="cal-grid" id="cal-grid"></div>
+                        </div>
+                        <span class="error-msg" id="error-fecha"></span>
+                    </div>
+
+                    <div class="modal-campo" id="campo-hora">
+                        <label><i class="fas fa-clock"></i> Hora</label>
+                        <button type="button" class="selector-btn" id="selector-hora-btn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selector-valor placeholder" id="selector-hora-valor">Elige hora</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="selector-panel selector-hora-panel" id="selector-hora-panel" role="listbox">
+                            <div class="hora-grid" id="hora-grid"></div>
+                        </div>
+                        <span class="error-msg" id="error-hora"></span>
+                    </div>
+                </div>
 
                 <div class="modal-campo">
-                    <label for="servicio"><i class="fas fa-hand-sparkles"></i> Servicio</label>
-                    <select id="servicio" required>
-                        <option value="" disabled selected></option>
-                        <option value="Pies">Pies</option>
-                        <option value="Uñas">Uñas</option>
-                    </select>
+                    <label for="nombre">
+                        <i class="fas fa-user"></i> Nombre
+                        <span class="contador-chars" id="cont-nombre">0/20</span>
+                    </label>
+                    <input type="text" id="nombre" required autocomplete="given-name" maxlength="20" data-limit="20">
+                    <span class="error-msg" id="error-nombre"></span>
                 </div>
 
                 <div class="modal-fila">
                     <div class="modal-campo">
-                        <label for="fecha"><i class="fas fa-calendar-day"></i> Fecha</label>
-                        <input type="date" id="fecha" required>
+                        <label for="apellido1">
+                            <i class="fas fa-user-tag"></i> Primer apellido
+                            <span class="contador-chars" id="cont-apellido1">0/20</span>
+                        </label>
+                        <input type="text" id="apellido1" required autocomplete="family-name" maxlength="20" data-limit="20">
+                        <span class="error-msg" id="error-apellido1"></span>
                     </div>
 
                     <div class="modal-campo">
-                        <label for="hora"><i class="fas fa-clock"></i> Hora</label>
-                        <input type="time" id="hora" required>
+                        <label for="apellido2">
+                            <i class="fas fa-user-tag"></i> Segundo apellido <span class="opcional">(opcional)</span>
+                            <span class="contador-chars" id="cont-apellido2">0/20</span>
+                        </label>
+                        <input type="text" id="apellido2" autocomplete="additional-name" maxlength="20" data-limit="20">
+                        <span class="error-msg" id="error-apellido2"></span>
                     </div>
                 </div>
 
                 <div class="modal-campo">
-                    <label for="nombre"><i class="fas fa-user"></i> Tu nombre</label>
-                    <input type="text" id="nombre" required>
-                </div>
-
-                <div class="modal-campo">
-                    <label for="nota"><i class="fas fa-pen"></i> Nota (opcional)</label>
-                    <input type="text" id="nota">
+                    <label for="nota">
+                        <i class="fas fa-pen"></i> Nota <span class="opcional">(opcional)</span>
+                        <span class="contador-chars" id="cont-nota">0/150</span>
+                    </label>
+                    <input type="text" id="nota" maxlength="150" data-limit="150">
                 </div>
 
                 <button type="submit" class="btn-confirmar" id="btn-confirmar" aria-label="Confirmar cita por WhatsApp">
@@ -815,19 +1530,42 @@
         </div>
     </div>
 
-    <!-- ===== VISOR ===== -->
-    <div class="visor" id="visor">
-        <button class="cerrar" onclick="cerrarVisor()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
-        <button class="nav anterior" onclick="cambiarFoto(-1)" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+    <div class="modal-mis-reservas" id="modal-mis-reservas" role="dialog" aria-modal="true">
+        <div class="mis-reservas-contenido">
+            <button type="button" class="modal-cerrar" id="btn-cerrar-mis-reservas" aria-label="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mis-reservas-titulo">Mis reservas</div>
+            <div id="mis-reservas-lista"></div>
+        </div>
+    </div>
+
+    <div class="modal-confirm" id="modal-confirm" role="dialog" aria-modal="true">
+        <div class="modal-confirm-content" id="modal-confirm-content">
+            <div class="modal-confirm-titulo" id="modal-confirm-titulo">¿Confirmar?</div>
+            <div class="modal-confirm-msg" id="modal-confirm-msg"></div>
+            <div class="modal-confirm-btns">
+                <button type="button" class="modal-confirm-btn cancelar" id="modal-confirm-cancelar">Cancelar</button>
+                <button type="button" class="modal-confirm-btn confirmar" id="modal-confirm-aceptar">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+        <button class="cerrar" id="visor-cerrar" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        <button class="nav anterior" id="visor-anterior" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
         <img id="visor-img" src="" alt="Vista ampliada">
-        <button class="nav siguiente" onclick="cambiarFoto(1)" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        <button class="nav siguiente" id="visor-siguiente" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
         <div class="contador" id="visor-contador"></div>
     </div>
 
-    <!-- ===== FIREBASE ===== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <div aria-live="polite" aria-atomic="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" id="aria-live-zone"></div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-        import { getDatabase, ref, get, set, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
+        import { getDatabase, ref, get, set, remove, push, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD60r1GVqb8VFw2T1tCk_7CDxy6CV3WIPk",
@@ -843,11 +1581,24 @@
         const fbApp = initializeApp(firebaseConfig);
         const db = getDatabase(fbApp);
 
-        window.__firebase = { db, ref, get, set, onValue, runTransaction };
+        window.__firebase = { db, ref, get, set, remove, push, onValue, runTransaction };
         window.dispatchEvent(new Event('firebase-ready'));
     </script>
 
     <script>
+        // ===== CONFIG =====
+        const DURACION_MIN = { Pies: 180, Uñas: 180 };
+        const HORARIO = { inicio: 6, fin: 21, diasLaborables: [1,2,3,4,5,6] };
+        const MAX_DIAS_ADELANTE = 60;
+        const TELEFONO = '50239719064';
+        const STORAGE_KEY = 'fenix-nails-cliente';
+        const MIS_RESERVAS_KEY = 'fenix-nails-mis-reservas';
+        const RATE_LIMIT_KEY = 'fenix-nails-rate-limit';
+        const RATE_LIMIT_MAX = 3;
+        const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+        const OCUPADO_COOLDOWN = 800;
+        const TIEMPO_REFRESH_MS = 10000;
+
         // ===== AUDIOS =====
         const audioPies = document.getElementById('audio-pies');
         const audioUnas = document.getElementById('audio-unas');
@@ -856,63 +1607,173 @@
         const audioError = document.getElementById('audio-error');
         const audioOcupado = document.getElementById('audio-ocupado');
         const audioConfirmacion = document.getElementById('audio-confirmacion');
+        const audioCitaModificada = document.getElementById('audio-cita-modificada');
+        const audioReservaActual = document.getElementById('audio-reserva-actual');
+        const audioSinCitasCambio = document.getElementById('audio-sin-citas-cambio');
+        const audioReservaCancelada = document.getElementById('audio-reserva-cancelada');
 
-        const todosLosAudios = [audioPies, audioUnas, audioPiesDespedida, audioUnasDespedida, audioError, audioOcupado, audioConfirmacion];
+        const audioHorarioPaso = document.getElementById('audio-horario-paso');
+        const audioNuevaHora = document.getElementById('audio-nueva-hora');
+        const audioEligeServicio = document.getElementById('audio-elige-servicio');
+        const audioMuchasReservas = document.getElementById('audio-muchas-reservas');
+        const audioEligeFecha = document.getElementById('audio-elige-fecha');
+        const audioSinCitas = document.getElementById('audio-sin-citas');
+
+        const todosLosAudios = [
+            audioPies, audioUnas, audioPiesDespedida, audioUnasDespedida,
+            audioError, audioOcupado, audioConfirmacion, audioCitaModificada,
+            audioReservaActual, audioSinCitasCambio, audioReservaCancelada,
+            audioHorarioPaso, audioNuevaHora, audioEligeServicio,
+            audioMuchasReservas, audioEligeFecha, audioSinCitas
+        ];
         todosLosAudios.forEach(a => { a.volume = 1; });
 
         let piesBienvenidaReproducida = false;
         let unasBienvenidaReproducida = false;
         let piesDespedidaReproducida = false;
         let unasDespedidaReproducida = false;
-
         let tokenAudio = 0;
+        let _ocupadoSonando = false;
+        let _ocupadoUltimoPlay = 0;
+        let _timerCambioCarpeta = null;
+        let _audioSinCitasReproducido = false;
 
+        const _fadesActivos = new WeakMap();
         function detenerTodos() {
+            if (_timerCambioCarpeta) {
+                clearTimeout(_timerCambioCarpeta);
+                _timerCambioCarpeta = null;
+            }
             todosLosAudios.forEach(a => {
-                try {
-                    a.pause();
-                    a.currentTime = 0;
-                } catch (err) {}
+                const prev = _fadesActivos.get(a);
+                if (prev) { clearInterval(prev); _fadesActivos.delete(a); }
+                a.volume = 1;
+                if (a.paused) return;
+                try { a.pause(); a.currentTime = 0; } catch (err) {}
             });
         }
 
-        function reproducirUnaVez(audio) {
-            const miToken = ++tokenAudio;
-            detenerTodos();
-            setTimeout(() => {
-                if (miToken !== tokenAudio) return;
-                try {
-                    audio.currentTime = 0;
-                    audio.play().catch(() => {});
-                } catch (err) {}
-            }, 30);
+        function reproducirAudioOcupadoSuave() {
+            const ahora = Date.now();
+            if (_ocupadoSonando) return;
+            if (ahora - _ocupadoUltimoPlay < OCUPADO_COOLDOWN) return;
+            _ocupadoUltimoPlay = ahora;
+            _ocupadoSonando = true;
+            try {
+                if (audioOcupado.readyState === 0) audioOcupado.load();
+                audioOcupado.currentTime = 0;
+                const promesa = audioOcupado.play();
+                const onEnd = () => {
+                    _ocupadoSonando = false;
+                    audioOcupado.removeEventListener('ended', onEnd);
+                    audioOcupado.removeEventListener('error', onEnd);
+                };
+                audioOcupado.addEventListener('ended', onEnd);
+                audioOcupado.addEventListener('error', onEnd);
+                if (promesa && typeof promesa.catch === 'function') {
+                    promesa.catch(() => { _ocupadoSonando = false; });
+                }
+            } catch (err) {
+                _ocupadoSonando = false;
+            }
         }
 
-        function reproducirAudioOcupado() {
+        function reproducirAudioSimple(audioEl, tokenActual) {
+            if (!audioEl) return;
+            if (typeof tokenActual === 'number' && tokenActual !== tokenAudio) return;
+            try {
+                if (audioEl.readyState === 0) audioEl.load();
+                audioEl.currentTime = 0;
+                audioEl.play().catch(() => {});
+            } catch (err) {}
+        }
+
+        function reproducirError() {
             tokenAudio++;
+            const t = tokenAudio;
             detenerTodos();
-            setTimeout(() => {
-                try {
-                    audioOcupado.currentTime = 0;
-                    audioOcupado.play().catch(() => {});
-                } catch (err) {}
-            }, 30);
+            setTimeout(() => reproducirAudioSimple(audioError, t), 30);
         }
 
-        // ===== TABS =====
+        function reproducirNotificacion(audioEl) {
+            if (!audioEl) return;
+            tokenAudio++;
+            const t = tokenAudio;
+            detenerTodos();
+            setTimeout(() => reproducirAudioSimple(audioEl, t), 30);
+        }
+
+        function mostrarToast(mensaje, tipo = 'info', duracion = 3500) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${tipo}`;
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+            toast.appendChild(texto);
+
+            const btnCerrar = document.createElement('button');
+            btnCerrar.className = 'toast-cerrar';
+            btnCerrar.setAttribute('aria-label', 'Cerrar');
+            btnCerrar.innerHTML = '<i class="fas fa-times"></i>';
+            btnCerrar.addEventListener('click', () => {
+                toast.classList.add('saliendo');
+                setTimeout(() => toast.remove(), 300);
+            });
+            toast.appendChild(btnCerrar);
+
+            container.appendChild(toast);
+
+            const live = document.getElementById('aria-live-zone');
+            if (live) live.textContent = mensaje;
+
+            const timer = setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.add('saliendo');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, duracion);
+            toast.__timer = timer;
+        }
+
+        let _confirmCallback = null;
+        function mostrarConfirm(titulo, mensaje, callback, colorBoton = '') {
+            const modal = document.getElementById('modal-confirm');
+            document.getElementById('modal-confirm-titulo').textContent = titulo;
+            document.getElementById('modal-confirm-msg').textContent = mensaje;
+            const btnAceptar = document.getElementById('modal-confirm-aceptar');
+            btnAceptar.className = `modal-confirm-btn confirmar ${colorBoton}`;
+            _confirmCallback = callback;
+            modal.classList.add('activo');
+        }
+        function cerrarConfirm() {
+            document.getElementById('modal-confirm').classList.remove('activo');
+            _confirmCallback = null;
+        }
+        document.getElementById('modal-confirm-cancelar').addEventListener('click', cerrarConfirm);
+        document.getElementById('modal-confirm-aceptar').addEventListener('click', () => {
+            const cb = _confirmCallback;
+            cerrarConfirm();
+            if (typeof cb === 'function') cb();
+        });
+        document.getElementById('modal-confirm').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal-confirm')) cerrarConfirm();
+        });
+
+        // ===== TABS (CAMBIO DE AUDIO INMEDIATO) =====
+        function limpiarEventosAudio(audioEl) {
+            if (!audioEl) return;
+            if (audioEl.__onEndCarpeta) {
+                audioEl.removeEventListener('ended', audioEl.__onEndCarpeta);
+                audioEl.removeEventListener('error', audioEl.__onEndCarpeta);
+                audioEl.__onEndCarpeta = null;
+            }
+        }
+
         function activarTab(id) {
             const btn = document.querySelector(`.tab-btn[data-target="${id}"]`);
             const folder = document.getElementById(id);
+            if (!folder) return;
             const yaAbierta = folder.classList.contains('open');
-
-            let carpetaAnterior = null;
-            document.querySelectorAll('.folder').forEach(f => {
-                if (f.classList.contains('open')) {
-                    carpetaAnterior = f.id;
-                }
-            });
-
-            tokenAudio++;
 
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.folder').forEach(f => {
@@ -920,41 +1781,59 @@
                 f.style.maxHeight = '0px';
             });
 
-            if (carpetaAnterior) {
-                if (carpetaAnterior === 'folder-pies' && !piesDespedidaReproducida) {
-                    reproducirUnaVez(audioPiesDespedida);
-                    piesDespedidaReproducida = true;
-                    return;
-                } else if (carpetaAnterior === 'folder-unas' && !unasDespedidaReproducida) {
-                    reproducirUnaVez(audioUnasDespedida);
-                    unasDespedidaReproducida = true;
-                    return;
-                }
+            tokenAudio++;
+            const tokenActual = tokenAudio;
+            detenerTodos();
+            [audioPies, audioUnas, audioPiesDespedida, audioUnasDespedida].forEach(limpiarEventosAudio);
+
+            if (yaAbierta) {
+                const audioCierre =
+                    id === 'folder-pies' && !piesDespedidaReproducida
+                        ? (piesDespedidaReproducida = true, audioPiesDespedida)
+                    : id === 'folder-unas' && !unasDespedidaReproducida
+                        ? (unasDespedidaReproducida = true, audioUnasDespedida)
+                    : null;
+
+                if (audioCierre) reproducirAudioSimple(audioCierre, tokenActual);
+                return;
             }
 
-            if (!yaAbierta) {
-                if (btn) btn.classList.add('active');
-                if (folder) {
-                    folder.classList.add('open');
-                    const inner = folder.querySelector('.folder-body-inner');
-                    const altoReal = inner.scrollHeight + 2;
-                    folder.style.maxHeight = altoReal + 'px';
-                }
+            if (btn) btn.classList.add('active');
+            folder.classList.add('open');
+            const inner = folder.querySelector('.folder-body-inner');
+            folder.style.maxHeight = (inner.scrollHeight + 40) + 'px';
 
-                if (id === 'folder-pies' && !piesBienvenidaReproducida) {
-                    reproducirUnaVez(audioPies);
-                    piesBienvenidaReproducida = true;
-                } else if (id === 'folder-unas' && !unasBienvenidaReproducida) {
-                    reproducirUnaVez(audioUnas);
-                    unasBienvenidaReproducida = true;
-                }
-            }
+            const audioApertura =
+                id === 'folder-pies' && !piesBienvenidaReproducida
+                    ? (piesBienvenidaReproducida = true, audioPies)
+                : id === 'folder-unas' && !unasBienvenidaReproducida
+                    ? (unasBienvenidaReproducida = true, audioUnas)
+                : null;
+
+            if (audioApertura) reproducirAudioSimple(audioApertura, tokenActual);
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => activarTab(btn.dataset.target));
+        });
+
+        let _scrollY = 0;
+        function bloquearScroll() {
+            _scrollY = window.scrollY;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${_scrollY}px`;
+            document.body.style.width = '100%';
+        }
+        function desbloquearScroll() {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            window.scrollTo(0, _scrollY);
         }
 
         // ===== VISOR =====
         let grupoActual = [];
         let indiceActual = 0;
-
         const visor = document.getElementById('visor');
         const visorImg = document.getElementById('visor-img');
         const visorContador = document.getElementById('visor-contador');
@@ -971,37 +1850,33 @@
         });
 
         function abrirVisor() {
-            tokenAudio++;
-            detenerTodos();
+            tokenAudio++; detenerTodos();
             actualizarVisor();
             visor.classList.add('activo');
-            document.body.style.overflow = 'hidden';
+            bloquearScroll();
         }
-
         function cerrarVisor() {
             visor.classList.remove('activo');
-            document.body.style.overflow = '';
+            desbloquearScroll();
         }
-
         function actualizarVisor() {
             const item = grupoActual[indiceActual];
+            if (!item) return;
             visorImg.src = item.src;
             visorImg.alt = item.alt;
             visorContador.textContent = `${indiceActual + 1} / ${grupoActual.length}`;
-            const navs = document.querySelectorAll('.visor .nav');
-            navs.forEach(n => n.style.display = grupoActual.length > 1 ? 'flex' : 'none');
+            document.querySelectorAll('.visor .nav').forEach(n => n.style.display = grupoActual.length > 1 ? 'flex' : 'none');
         }
-
         function cambiarFoto(dir) {
             if (grupoActual.length <= 1) return;
             indiceActual = (indiceActual + dir + grupoActual.length) % grupoActual.length;
             actualizarVisor();
         }
 
-        visor.addEventListener('click', (e) => {
-            if (e.target === visor) cerrarVisor();
-        });
-
+        visor.addEventListener('click', (e) => { if (e.target === visor) cerrarVisor(); });
+        document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+        document.getElementById('visor-anterior').addEventListener('click', () => cambiarFoto(-1));
+        document.getElementById('visor-siguiente').addEventListener('click', () => cambiarFoto(1));
         document.addEventListener('keydown', (e) => {
             if (!visor.classList.contains('activo')) return;
             if (e.key === 'Escape') cerrarVisor();
@@ -1009,258 +1884,940 @@
             if (e.key === 'ArrowRight') cambiarFoto(1);
         });
 
+        // ===== UTILIDADES FECHA/HORA =====
+        function getDuracion(servicio) {
+            return DURACION_MIN[servicio] || 180;
+        }
+        function bloqueYaPaso(fechaISOStr, horaInicio) {
+            const [y, m, d] = fechaISOStr.split('-').map(Number);
+            const [h, min] = horaInicio.split(':').map(Number);
+            const ahora = new Date();
+            const inicioBloque = new Date(y, m - 1, d, h, min);
+            return inicioBloque < ahora;
+        }
+        function bloqueEstaEnCurso(fechaISOStr, horaInicio, servicio) {
+            const [y, m, d] = fechaISOStr.split('-').map(Number);
+            const [h, min] = horaInicio.split(':').map(Number);
+            const ahora = new Date();
+            const inicio = new Date(y, m - 1, d, h, min).getTime();
+            const dur = getDuracion(servicio) * 60 * 1000;
+            const fin = inicio + dur;
+            return ahora.getTime() >= inicio && ahora.getTime() < fin;
+        }
+
         // ===== MODAL RESERVA =====
         const modalReserva = document.getElementById('modal-reserva');
         const btnConfirmar = document.getElementById('btn-confirmar');
-        const campoServicio = document.getElementById('servicio');
-        const campoFecha = document.getElementById('fecha');
-        const campoHora = document.getElementById('hora');
         const campoNombre = document.getElementById('nombre');
+        const campoApellido1 = document.getElementById('apellido1');
+        const campoApellido2 = document.getElementById('apellido2');
         const campoNota = document.getElementById('nota');
+        const campoHora = document.getElementById('campo-hora');
+        const horaGrid = document.getElementById('hora-grid');
 
+        let valorServicio = '';
+        let valorFecha = '';
+        let valorHora = '';
         let horarioOcupado = false;
-        let unsubscribeListener = null;
         let reservaPropiaEnCurso = false;
+        let _confirmEndHandler = null;
+        let _confirmModEndHandler = null;
+        let _confirmTimeout = null;
+        let _focusables = [];
+        let _reservasFechaActual = {};
+        let _reservaParaReemplazar = null;
+        let _timerRefresh = null;
+        let _unsubscribeFecha = null;
 
-        function abrirModalReserva() {
-            tokenAudio++;
-            detenerTodos();
-            modalReserva.classList.add('activo');
-            document.body.style.overflow = 'hidden';
-            actualizarEstadoBoton();
-            suscribirFechaSeleccionada();
-        }
-
-        function cerrarModalReserva() {
-            tokenAudio++;
-            detenerTodos();
-            modalReserva.classList.remove('activo');
-            document.body.style.overflow = '';
-            desuscribirListener();
-            reservaPropiaEnCurso = false;
-            horarioOcupado = false;
-            campoHora.classList.remove('ocupado');
-            [campoServicio, campoFecha, campoHora, campoNombre, campoNota].forEach(el => {
-                el.classList.remove('confirmado');
-            });
-        }
-
-        modalReserva.addEventListener('click', (e) => {
-            if (e.target === modalReserva) cerrarModalReserva();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modalReserva.classList.contains('activo')) {
-                cerrarModalReserva();
+        function cancelarConfirmacion() {
+            if (_confirmTimeout) { clearTimeout(_confirmTimeout); _confirmTimeout = null; }
+            if (_confirmEndHandler) {
+                audioConfirmacion.removeEventListener('ended', _confirmEndHandler);
+                audioConfirmacion.removeEventListener('error', _confirmEndHandler);
+                _confirmEndHandler = null;
             }
-        });
-
-        // ===== ESTADO DEL BOTÓN =====
-        function camposCompletos() {
-            return (
-                campoServicio.value &&
-                campoFecha.value &&
-                campoHora.value &&
-                campoNombre.value.trim() &&
-                !horarioOcupado
-            );
-        }
-
-        function actualizarEstadoBoton() {
-            if (camposCompletos()) {
-                btnConfirmar.classList.add('completo');
-            } else {
-                btnConfirmar.classList.remove('completo');
+            if (_confirmModEndHandler) {
+                audioCitaModificada.removeEventListener('ended', _confirmModEndHandler);
+                audioCitaModificada.removeEventListener('error', _confirmModEndHandler);
+                _confirmModEndHandler = null;
             }
         }
 
-        [campoServicio, campoFecha, campoHora, campoNombre].forEach(el => {
-            el.addEventListener('input', () => {
-                el.classList.remove('falta');
-                actualizarEstadoBoton();
-            });
-            el.addEventListener('change', () => {
-                el.classList.remove('falta');
-                actualizarEstadoBoton();
-            });
-        });
-
-        // ===== ESCUCHAR FECHA SELECCIONADA EN TIEMPO REAL =====
-        function desuscribirListener() {
-            if (unsubscribeListener) {
-                try { unsubscribeListener(); } catch (err) {}
-                unsubscribeListener = null;
+        function iniciarTimerRefresh() {
+            detenerTimerRefresh();
+            _timerRefresh = setInterval(() => {
+                if (!modalReserva.classList.contains('activo') || !valorFecha) return;
+                renderHoraGrid();
+                marcarDiasOcupados();
+            }, TIEMPO_REFRESH_MS);
+        }
+        function detenerTimerRefresh() {
+            if (_timerRefresh) {
+                clearInterval(_timerRefresh);
+                _timerRefresh = null;
             }
         }
 
-        function suscribirFechaSeleccionada() {
-            desuscribirListener();
-            if (!campoFecha.value) return;
-
+        function suscribirFechaTiempoReal(iso) {
+            desuscribirFecha();
+            if (!iso) return;
             const fb = window.__firebase;
             if (!fb) return;
-
             const { db, ref, onValue } = fb;
-            const fecha = campoFecha.value;
-
             try {
-                const reservasRef = ref(db, `reservas/${fecha}`);
-                unsubscribeListener = onValue(reservasRef, (snapshot) => {
+                _unsubscribeFecha = onValue(ref(db, `reservas/${iso}`), (snapshot) => {
                     if (reservaPropiaEnCurso) return;
-                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
+                    _reservasFechaActual = snapshot.exists() ? snapshot.val() : {};
+                    renderHoraGrid();
+                    marcarDiasOcupados();
+                    verificarDisponibilidad();
                 });
             } catch (err) {
-                console.warn('Error suscribiendo:', err);
+                console.warn('Error suscribiendo tiempo real:', err);
+            }
+        }
+        function desuscribirFecha() {
+            if (_unsubscribeFecha) {
+                try { _unsubscribeFecha(); } catch (err) {}
+                _unsubscribeFecha = null;
             }
         }
 
-        function verificarDisponibilidadConDatos(reservas) {
-            if (reservaPropiaEnCurso) return;
-
-            if (!campoFecha.value || !campoHora.value) {
-                horarioOcupado = false;
-                campoHora.classList.remove('ocupado');
-                actualizarEstadoBoton();
-                return;
-            }
-
-            const hora = campoHora.value;
-            const [h, m] = hora.split(':').map(Number);
-            const inicioMin = h * 60 + m;
-            const finMin = inicioMin + 180;
-
-            const horariosOcupados = Object.keys(reservas || {}).map(hh => {
-                const [rh, rm] = hh.split(':').map(Number);
-                return rh * 60 + rm;
-            });
-
-            let ocupado = false;
-            for (const occInicio of horariosOcupados) {
-                const occFin = occInicio + 180;
-                if (inicioMin < occFin && finMin > occInicio) {
-                    ocupado = true;
-                    break;
-                }
-            }
-
-            const estabaOcupado = horarioOcupado;
-            horarioOcupado = ocupado;
-
-            if (ocupado) {
-                campoHora.classList.add('ocupado');
-                if (!estabaOcupado && !reservaPropiaEnCurso) {
-                    reproducirAudioOcupado();
-                }
-            } else {
-                campoHora.classList.remove('ocupado');
-            }
-
-            actualizarEstadoBoton();
+        function fechaISO(date) {
+            const yyyy = date.getFullYear();
+            const mm = String(date.getMonth() + 1).padStart(2, '0');
+            const dd = String(date.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
         }
-
-        campoFecha.addEventListener('change', () => {
-            suscribirFechaSeleccionada();
-            const fb = window.__firebase;
-            if (fb && campoFecha.value && !reservaPropiaEnCurso) {
-                const { db, ref, get } = fb;
-                get(ref(db, `reservas/${campoFecha.value}`)).then(snapshot => {
-                    if (reservaPropiaEnCurso) return;
-                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
-                }).catch(() => {});
-            }
-        });
-
-        campoHora.addEventListener('change', () => {
-            if (reservaPropiaEnCurso) return;
-            const fb = window.__firebase;
-            if (fb && campoFecha.value) {
-                const { db, ref, get } = fb;
-                get(ref(db, `reservas/${campoFecha.value}`)).then(snapshot => {
-                    if (reservaPropiaEnCurso) return;
-                    verificarDisponibilidadConDatos(snapshot.exists() ? snapshot.val() : {});
-                }).catch(() => {});
-            }
-        });
-
-        // ===== RESERVA POR WHATSAPP =====
-        const TELEFONO = '50239719064';
-
-        (function setMinDate() {
-            const hoy = new Date();
-            const yyyy = hoy.getFullYear();
-            const mm = String(hoy.getMonth() + 1).padStart(2, '0');
-            const dd = String(hoy.getDate()).padStart(2, '0');
-            campoFecha.min = `${yyyy}-${mm}-${dd}`;
-        })();
-
+        function fechaHoy() { const h = new Date(); h.setHours(0,0,0,0); return h; }
+        function fechaMaxima() { const m = fechaHoy(); m.setDate(m.getDate() + MAX_DIAS_ADELANTE); return m; }
+        function formatoFechaLegible(iso) {
+            if (!iso) return '';
+            const [year, month, day] = iso.split('-');
+            const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+            return `${parseInt(day)} de ${meses[parseInt(month) - 1]} de ${year}`;
+        }
         function formatoHora12(hora24) {
             if (!hora24) return '';
             const [h, m] = hora24.split(':').map(Number);
             const sufijo = h >= 12 ? 'PM' : 'AM';
             let hora12 = h % 12;
             if (hora12 === 0) hora12 = 12;
-            const minutos = String(m).padStart(2, '0');
-            return `${hora12}:${minutos} ${sufijo}`;
+            return `${hora12}:${String(m).padStart(2, '0')} ${sufijo}`;
         }
 
-        function reproducirError() {
+        function mostrarError(prefix, msg) {
+            const el = document.getElementById(`error-${prefix}`);
+            if (el) { el.textContent = msg; el.classList.add('visible'); }
+        }
+        function ocultarError(prefix) {
+            const el = document.getElementById(`error-${prefix}`);
+            if (el) { el.textContent = ''; el.classList.remove('visible'); }
+        }
+
+        function scrollAlPrimerError() {
+            const modal = modalReserva.querySelector('.modal-contenido');
+            if (!modal) return;
+            const primerError = modal.querySelector('.falta, .ocupado, .error-msg.visible');
+            if (primerError) {
+                primerError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // ===== SELECTOR SERVICIO =====
+        const selectorServicioBtn = document.getElementById('selector-servicio-btn');
+        const selectorServicioValor = document.getElementById('selector-servicio-valor');
+        const selectorServicioPanel = document.getElementById('selector-servicio-panel');
+
+        function toggleServicioPanel() {
+            const abierto = selectorServicioPanel.classList.contains('abierto');
+            cerrarTodosLosPaneles();
+            if (!abierto) {
+                selectorServicioPanel.classList.add('abierto');
+                selectorServicioBtn.classList.add('abierto');
+                selectorServicioBtn.setAttribute('aria-expanded', 'true');
+            }
+        }
+        selectorServicioBtn.addEventListener('click', toggleServicioPanel);
+
+        document.querySelectorAll('.selector-servicio-item').forEach(item => {
+            item.addEventListener('click', () => {
+                valorServicio = item.dataset.value;
+                selectorServicioValor.textContent = valorServicio;
+                selectorServicioValor.classList.remove('placeholder');
+                selectorServicioBtn.classList.remove('falta');
+                document.querySelectorAll('.selector-servicio-item').forEach(i => i.classList.remove('activo'));
+                item.classList.add('activo');
+                cerrarTodosLosPaneles();
+                actualizarEstadoBoton();
+                _audioSinCitasReproducido = false;
+                if (valorFecha) {
+                    renderCalendario();
+                    renderHoraGrid();
+                    if (valorHora) {
+                        const slots = generarSlots(valorFecha);
+                        const sigueDisponible = slots.some(s => s.hora === valorHora && s.disponible);
+                        if (!sigueDisponible) {
+                            valorHora = '';
+                            document.getElementById('selector-hora-valor').textContent = 'Elige hora';
+                            document.getElementById('selector-hora-valor').classList.add('placeholder');
+                        }
+                    }
+                }
+            });
+        });
+
+        // ===== SELECTOR FECHA =====
+        const selectorFechaBtn = document.getElementById('selector-fecha-btn');
+        const selectorFechaValor = document.getElementById('selector-fecha-valor');
+        const selectorFechaPanel = document.getElementById('selector-fecha-panel');
+        const calTitulo = document.getElementById('cal-titulo');
+        const calGrid = document.getElementById('cal-grid');
+        const calPrev = document.getElementById('cal-prev');
+        const calNext = document.getElementById('cal-next');
+
+        let calMes = new Date().getMonth();
+        let calAnio = new Date().getFullYear();
+
+        function toggleFechaPanel() {
+            const abierto = selectorFechaPanel.classList.contains('abierto');
+            cerrarTodosLosPaneles();
+            if (!abierto) {
+                if (!valorFecha) {
+                    const hoy = new Date();
+                    calMes = hoy.getMonth();
+                    calAnio = hoy.getFullYear();
+                }
+                renderCalendario();
+                selectorFechaPanel.classList.add('abierto');
+                selectorFechaBtn.classList.add('abierto');
+                selectorFechaBtn.setAttribute('aria-expanded', 'true');
+            }
+        }
+        selectorFechaBtn.addEventListener('click', toggleFechaPanel);
+
+        calPrev.addEventListener('click', () => {
+            calMes--;
+            if (calMes < 0) { calMes = 11; calAnio--; }
+            renderCalendario();
+        });
+        calNext.addEventListener('click', () => {
+            calMes++;
+            if (calMes > 11) { calMes = 0; calAnio++; }
+            renderCalendario();
+        });
+
+        function renderCalendario() {
+            const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+            calTitulo.textContent = `${meses[calMes]} ${calAnio}`;
+
+            const hoy = fechaHoy();
+            const max = fechaMaxima();
+            const primerDiaMes = new Date(calAnio, calMes, 1);
+            const ultimoDiaMes = new Date(calAnio, calMes + 1, 0);
+
+            calPrev.disabled = ultimoDiaMes < hoy;
+            calNext.disabled = primerDiaMes > max;
+
+            calGrid.innerHTML = '';
+            const primerDiaSemana = (primerDiaMes.getDay() + 6) % 7;
+            for (let i = 0; i < primerDiaSemana; i++) {
+                const div = document.createElement('div');
+                div.className = 'cal-dia vacio';
+                calGrid.appendChild(div);
+            }
+
+            const diasEnMes = ultimoDiaMes.getDate();
+            const hoyISO = fechaISO(hoy);
+            const maxISO = fechaISO(max);
+
+            for (let dia = 1; dia <= diasEnMes; dia++) {
+                const fechaObj = new Date(calAnio, calMes, dia);
+                const iso = fechaISO(fechaObj);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'cal-dia';
+                btn.textContent = dia;
+
+                const diaSemana = fechaObj.getDay();
+                const esLaborable = HORARIO.diasLaborables.includes(diaSemana);
+                const fueraDeRango = iso < hoyISO || iso > maxISO;
+                const esHoy = iso === hoyISO;
+                const esSeleccionado = iso === valorFecha;
+
+                if (esHoy) btn.classList.add('hoy');
+                if (esSeleccionado) btn.classList.add('seleccionado');
+                if (!esLaborable || fueraDeRango) {
+                    btn.classList.add('no-laborable');
+                    btn.disabled = true;
+                }
+                btn.dataset.iso = iso;
+
+                btn.addEventListener('click', () => {
+                    if (btn.disabled) return;
+                    seleccionarFecha(iso);
+                });
+
+                calGrid.appendChild(btn);
+            }
+
+            marcarDiasOcupados();
+        }
+
+        function marcarDiasOcupados() {
+            document.querySelectorAll('.cal-dia.ocupado').forEach(d => d.classList.remove('ocupado'));
+            if (!valorFecha) return;
+            const btnSel = calGrid.querySelector(`.cal-dia[data-iso="${valorFecha}"]`);
+            if (!btnSel) return;
+            const slots = generarSlots(valorFecha);
+            const disponibles = slots.filter(s => s.disponible).length;
+            if (disponibles === 0 && slots.length > 0) {
+                btnSel.classList.add('ocupado');
+            }
+        }
+
+        function seleccionarFecha(iso) {
+            valorFecha = iso;
+            selectorFechaValor.textContent = formatoFechaLegible(iso);
+            selectorFechaValor.classList.remove('placeholder');
+            selectorFechaBtn.classList.remove('falta');
+            ocultarError('fecha');
+
+            valorHora = '';
+            const horaValor = document.getElementById('selector-hora-valor');
+            horaValor.textContent = 'Elige hora';
+            horaValor.classList.add('placeholder');
+            horarioOcupado = false;
+            campoHora.classList.remove('campo-hora-pasado');
+            _audioSinCitasReproducido = false;
+
+            cargarReservasFecha(iso);
+            suscribirFechaTiempoReal(iso);
+
+            cerrarTodosLosPaneles();
+            actualizarEstadoBoton();
+        }
+
+        // ===== SELECTOR HORA =====
+        const selectorHoraBtn = document.getElementById('selector-hora-btn');
+        const selectorHoraValor = document.getElementById('selector-hora-valor');
+        const selectorHoraPanel = document.getElementById('selector-hora-panel');
+
+        function toggleHoraPanel() {
+            const abierto = selectorHoraPanel.classList.contains('abierto');
+            cerrarTodosLosPaneles();
+            if (!abierto) {
+                if (!valorFecha) {
+                    mostrarError('hora', 'Primero elige una fecha');
+                    reproducirNotificacion(audioEligeFecha);
+                    return;
+                }
+                if (!valorServicio) {
+                    mostrarError('hora', 'Primero elige un servicio');
+                    reproducirNotificacion(audioEligeServicio);
+                    return;
+                }
+                renderHoraGrid();
+                selectorHoraPanel.classList.add('abierto');
+                selectorHoraBtn.classList.add('abierto');
+                selectorHoraBtn.setAttribute('aria-expanded', 'true');
+
+                const slots = generarSlots(valorFecha);
+                const hayDisponibles = slots.some(s => s.disponible && !bloqueYaPaso(valorFecha, s.hora));
+                if (slots.length > 0 && !hayDisponibles) {
+                    if (!_reservaParaReemplazar && !_audioSinCitasReproducido) {
+                        _audioSinCitasReproducido = true;
+                        reproducirNotificacion(audioSinCitas);
+                    }
+                }
+            }
+        }
+        selectorHoraBtn.addEventListener('click', toggleHoraPanel);
+
+        // ===== VERIFICAR SI UNA RESERVA ES DEL USUARIO =====
+        function esReservaDelUsuario(reserva, fechaISOStr, hora) {
+            if (!reserva) return false;
+            try {
+                const misReservas = getMisReservas();
+                return misReservas.some(r =>
+                    r.fecha === fechaISOStr && r.hora === hora
+                );
+            } catch (err) {
+                return false;
+            }
+        }
+
+        // ===== VERIFICAR SI ES LA RESERVA ORIGINAL A REEMPLAZAR =====
+        function esReservaOriginal(fechaISOStr, hora) {
+            return !!(
+                _reservaParaReemplazar &&
+                _reservaParaReemplazar.fecha === fechaISOStr &&
+                _reservaParaReemplazar.hora === hora
+            );
+        }
+
+        // ===== renderHoraGrid =====
+        function renderHoraGrid() {
+            horaGrid.innerHTML = '';
+            campoHora.classList.remove('campo-hora-pasado');
+            horaGrid.classList.remove('sin-citas');
+            horaGrid.onclick = null;
+
+            const esModoCambio = !!_reservaParaReemplazar;
+
+            if (!valorFecha) {
+                const msg = document.createElement('div');
+                msg.className = 'hora-sin-slots';
+                msg.textContent = 'Primero elige una fecha';
+                horaGrid.appendChild(msg);
+                return;
+            }
+            if (!valorServicio) {
+                const msg = document.createElement('div');
+                msg.className = 'hora-sin-slots';
+                msg.textContent = 'Primero elige un servicio';
+                horaGrid.appendChild(msg);
+                return;
+            }
+            const slots = generarSlots(valorFecha);
+            if (!slots.length) {
+                const msg = document.createElement('div');
+                msg.className = 'hora-sin-slots';
+                msg.textContent = 'En este momento no hay citas disponibles';
+                horaGrid.appendChild(msg);
+                return;
+            }
+
+            let haySlotUtil = false;
+            let todosPasaron = true;
+            slots.forEach(s => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'hora-slot';
+                btn.textContent = formatoHora12(s.hora);
+                btn.dataset.hora = s.hora;
+
+                const yaPaso = bloqueYaPaso(valorFecha, s.hora);
+                const reservaExistente = _reservasFechaActual ? _reservasFechaActual[s.hora] : null;
+                const esDelUsuario = reservaExistente ? esReservaDelUsuario(reservaExistente, valorFecha, s.hora) : false;
+                const enCurso = bloqueEstaEnCurso(valorFecha, s.hora, valorServicio);
+                const esOriginal = esReservaOriginal(valorFecha, s.hora);
+
+                const mostrarEnCurso = enCurso && reservaExistente && esDelUsuario && !yaPaso;
+
+                if (esOriginal) {
+                    btn.classList.add('reserva-original');
+                    btn.dataset.disponible = '0';
+                    btn.setAttribute('aria-label', `${formatoHora12(s.hora)} - Reserva actual`);
+                } else if (mostrarEnCurso) {
+                    btn.classList.add('en-curso');
+                    btn.dataset.disponible = '0';
+                    btn.setAttribute('aria-label', `${formatoHora12(s.hora)} - En curso`);
+                } else if (!s.disponible) {
+                    btn.classList.add('ocupado');
+                    btn.dataset.disponible = '0';
+                    btn.setAttribute('aria-label', `${formatoHora12(s.hora)} - Ocupado`);
+                } else if (yaPaso) {
+                    btn.classList.add('pasado');
+                    btn.dataset.disponible = '0';
+                    btn.setAttribute('aria-label', `${formatoHora12(s.hora)} - Ya pasó`);
+                } else {
+                    btn.dataset.disponible = '1';
+                    haySlotUtil = true;
+                    todosPasaron = false;
+                }
+
+                if (!yaPaso) todosPasaron = false;
+
+                if (s.hora === valorHora) btn.classList.add('seleccionado');
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const estaNoDisponible = btn.dataset.disponible === '0';
+                    if (estaNoDisponible) {
+                        if (btn.classList.contains('reserva-original')) {
+                            reproducirNotificacion(audioReservaActual);
+                        } else if (btn.classList.contains('en-curso')) {
+                            reproducirNotificacion(audioOcupado);
+                        } else if (btn.classList.contains('pasado')) {
+                            reproducirNotificacion(audioHorarioPaso);
+                        } else {
+                            reproducirAudioOcupadoSuave();
+                            btn.classList.remove('ocupado-tocado');
+                            void btn.offsetWidth;
+                            btn.classList.add('ocupado-tocado');
+                            setTimeout(() => btn.classList.remove('ocupado-tocado'), 1500);
+                        }
+                        return;
+                    }
+                    seleccionarHora(s.hora);
+                });
+                horaGrid.appendChild(btn);
+            });
+
+            // En modo cambio, si NO hay ningún slot útil, aplicar bloque rojo con rejillas
+            if (esModoCambio && !haySlotUtil) {
+                horaGrid.classList.add('sin-citas');
+                horaGrid.onclick = (e) => {
+                    e.stopPropagation();
+                    if (!_audioSinCitasReproducido) {
+                        _audioSinCitasReproducido = true;
+                        reproducirNotificacion(audioSinCitasCambio);
+                    }
+                };
+            }
+
+            // En reserva normal, si NO hay slot útil, suena audioSinCitas automáticamente (solo una vez)
+            if (!esModoCambio && !haySlotUtil && !_audioSinCitasReproducido) {
+                _audioSinCitasReproducido = true;
+                reproducirNotificacion(audioSinCitas);
+            }
+
+            if (todosPasaron || slots.every(s => bloqueYaPaso(valorFecha, s.hora))) {
+                campoHora.classList.add('campo-hora-pasado');
+            }
+        }
+
+        function seleccionarHora(hora) {
+            valorHora = hora;
+            selectorHoraValor.textContent = formatoHora12(hora);
+            selectorHoraValor.classList.remove('placeholder');
+            selectorHoraBtn.classList.remove('falta');
+            ocultarError('hora');
+            campoHora.classList.remove('campo-hora-pasado');
+            cerrarTodosLosPaneles();
+            actualizarEstadoBoton();
+        }
+
+        function generarSlots(fechaISOStr) {
+            if (!fechaISOStr) return [];
+            const [y, m, d] = fechaISOStr.split('-').map(Number);
+            const fecha = new Date(y, m - 1, d);
+            const diaSemana = fecha.getDay();
+            if (!HORARIO.diasLaborables.includes(diaSemana)) return [];
+
+            const slots = [];
+            const duracion = getDuracion(valorServicio);
+            const inicioMin = HORARIO.inicio * 60;
+            const finMin = HORARIO.fin * 60;
+
+            for (let min = inicioMin; min + duracion <= finMin; min += duracion) {
+                const h = Math.floor(min / 60);
+                const mm = min % 60;
+                const hora = `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+                const reservas = _reservasFechaActual || {};
+                let ocupado = false;
+
+                if (esReservaOriginal(fechaISOStr, hora)) {
+                    ocupado = true;
+                } else {
+                    for (const [hh, data] of Object.entries(reservas)) {
+                        if (
+                            _reservaParaReemplazar &&
+                            _reservaParaReemplazar.fecha === fechaISOStr &&
+                            _reservaParaReemplazar.hora === hh
+                        ) {
+                            continue;
+                        }
+                        const [rh, rm] = hh.split(':').map(Number);
+                        const occInicio = rh * 60 + rm;
+                        const occFin = occInicio + getDuracion(data && data.servicio);
+                        if (min < occFin && (min + duracion) > occInicio) { ocupado = true; break; }
+                    }
+                }
+                slots.push({ hora, disponible: !ocupado });
+            }
+            return slots;
+        }
+
+        function cargarReservasFecha(iso) {
+            if (!iso) return;
+            const fb = window.__firebase;
+            if (!fb) {
+                _reservasFechaActual = {};
+                renderHoraGrid();
+                marcarDiasOcupados();
+                return;
+            }
+            const { db, ref, get } = fb;
+            get(ref(db, `reservas/${iso}`)).then(snapshot => {
+                if (reservaPropiaEnCurso) return;
+                _reservasFechaActual = snapshot.exists() ? snapshot.val() : {};
+                renderHoraGrid();
+                marcarDiasOcupados();
+                verificarDisponibilidad();
+            }).catch(() => {
+                _reservasFechaActual = {};
+                renderHoraGrid();
+            });
+        }
+
+        function verificarDisponibilidad() {
+            if (reservaPropiaEnCurso) return;
+            if (!valorHora || !valorFecha || !valorServicio) {
+                horarioOcupado = false;
+                actualizarEstadoBoton();
+                return;
+            }
+            const [h, m] = valorHora.split(':').map(Number);
+            const inicioMin = h * 60 + m;
+            const dur = getDuracion(valorServicio);
+            const finMin = inicioMin + dur;
+            const reservas = _reservasFechaActual || {};
+            const entradas = Object.entries(reservas)
+                .filter(([hh]) => !(
+                    _reservaParaReemplazar &&
+                    _reservaParaReemplazar.fecha === valorFecha &&
+                    _reservaParaReemplazar.hora === hh
+                ))
+                .map(([hh, data]) => {
+                    const [rh, rm] = hh.split(':').map(Number);
+                    const occInicio = rh * 60 + rm;
+                    const occFin = occInicio + getDuracion(data && data.servicio);
+                    return { occInicio, occFin };
+                });
+            const ocupado = entradas.some(({ occInicio, occFin }) => inicioMin < occFin && finMin > occInicio);
+            const estabaOcupado = horarioOcupado;
+            horarioOcupado = ocupado;
+            if (ocupado && !estabaOcupado) {
+                reproducirAudioOcupadoSuave();
+                selectorHoraBtn.classList.add('falta');
+                mostrarError('hora', 'Este horario ya no está disponible');
+            } else if (!ocupado) {
+                selectorHoraBtn.classList.remove('falta');
+                ocultarError('hora');
+            }
+            actualizarEstadoBoton();
+        }
+
+        function cerrarTodosLosPaneles() {
+            [selectorServicioPanel, selectorFechaPanel, selectorHoraPanel].forEach(p => p.classList.remove('abierto'));
+            [selectorServicioBtn, selectorFechaBtn, selectorHoraBtn].forEach(b => {
+                b.classList.remove('abierto');
+                b.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.selector-btn') && !e.target.closest('.selector-panel')) {
+                cerrarTodosLosPaneles();
+            }
+        });
+
+        function actualizarContador(input, spanId) {
+            const limit = parseInt(input.dataset.limit, 10) || input.maxLength;
+            const len = input.value.length;
+            const span = document.getElementById(spanId);
+            if (!span) return;
+            span.textContent = `${len}/${limit}`;
+            span.classList.toggle('cerca', len >= limit * 0.8 && len < limit);
+            span.classList.toggle('lleno', len >= limit);
+        }
+
+        const camposConContador = [
+            { input: campoNombre, span: 'cont-nombre' },
+            { input: campoApellido1, span: 'cont-apellido1' },
+            { input: campoApellido2, span: 'cont-apellido2' },
+            { input: campoNota, span: 'cont-nota' }
+        ];
+        camposConContador.forEach(({ input, span }) => {
+            input.addEventListener('input', () => actualizarContador(input, span));
+            actualizarContador(input, span);
+        });
+
+        function sanitizarNombre(valor) {
+            return valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]/g, '').replace(/\s+/g, ' ').replace(/^\s+/, '');
+        }
+        [campoNombre, campoApellido1, campoApellido2].forEach(input => {
+            input.addEventListener('input', () => {
+                const limpio = sanitizarNombre(input.value);
+                if (limpio !== input.value) input.value = limpio;
+                actualizarContador(input, input === campoNombre ? 'cont-nombre' : input === campoApellido1 ? 'cont-apellido1' : 'cont-apellido2');
+            });
+        });
+
+        let _clienteRecurrenteTimer = null;
+        let _clienteRecurrenteDetectado = false;
+        let _ultimoNombreBuscado = '';
+        function buscarClienteRecurrente() {
+            const nombre = campoNombre.value.trim().toLowerCase();
+            if (nombre !== _ultimoNombreBuscado) {
+                _clienteRecurrenteDetectado = false;
+                _ultimoNombreBuscado = nombre;
+            }
+            if (_clienteRecurrenteDetectado) return;
+            if (nombre.length < 3) return;
+            const fb = window.__firebase;
+            if (!fb) return;
+            const { db, ref, get } = fb;
+            clearTimeout(_clienteRecurrenteTimer);
+            _clienteRecurrenteTimer = setTimeout(async () => {
+                try {
+                    const snap = await get(ref(db, 'reservas'));
+                    if (!snap.exists()) return;
+                    const todas = snap.val();
+                    let encontrado = null;
+                    for (const fecha of Object.keys(todas)) {
+                        for (const hora of Object.keys(todas[fecha])) {
+                            const r = todas[fecha][hora];
+                            const nombreR = (r.nombrePila || r.nombre || '').toLowerCase();
+                            if (nombreR === nombre && (r.apellido1 || r.nombre)) {
+                                encontrado = r;
+                                break;
+                            }
+                        }
+                        if (encontrado) break;
+                    }
+                    if (encontrado && !_clienteRecurrenteDetectado) {
+                        _clienteRecurrenteDetectado = true;
+                        if (encontrado.apellido1 && !campoApellido1.value.trim()) {
+                            campoApellido1.value = encontrado.apellido1;
+                            actualizarContador(campoApellido1, 'cont-apellido1');
+                        }
+                        if (encontrado.apellido2 && !campoApellido2.value.trim()) {
+                            campoApellido2.value = encontrado.apellido2;
+                            actualizarContador(campoApellido2, 'cont-apellido2');
+                        }
+                        mostrarToast(`¡Bienvenida de nuevo, ${encontrado.nombrePila || nombre}!`, 'exito');
+                        actualizarEstadoBoton();
+                    }
+                } catch (err) { console.warn('Error buscando recurrente:', err); }
+            }, 600);
+        }
+        campoNombre.addEventListener('input', buscarClienteRecurrente);
+
+        function permitirReserva() {
+            try {
+                const ahora = Date.now();
+                const intentos = JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || '[]');
+                const recientes = intentos.filter(t => ahora - t < RATE_LIMIT_WINDOW_MS);
+                return recientes.length < RATE_LIMIT_MAX;
+            } catch (err) { return true; }
+        }
+        function registrarIntentoFallido() {
+            try {
+                const ahora = Date.now();
+                const intentos = JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || '[]');
+                const recientes = intentos.filter(t => ahora - t < RATE_LIMIT_WINDOW_MS);
+                recientes.push(ahora);
+                localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(recientes));
+            } catch (err) {}
+        }
+
+        function cargarDatosCliente() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data.nombre) campoNombre.value = data.nombre;
+                if (data.apellido1) campoApellido1.value = data.apellido1;
+                if (data.apellido2) campoApellido2.value = data.apellido2;
+                camposConContador.forEach(({ input, span }) => actualizarContador(input, span));
+            } catch (err) {}
+        }
+        function guardarDatosCliente() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    nombre: campoNombre.value.trim(),
+                    apellido1: campoApellido1.value.trim(),
+                    apellido2: campoApellido2.value.trim()
+                }));
+            } catch (err) {}
+        }
+
+        function getMisReservas() {
+            try { return JSON.parse(localStorage.getItem(MIS_RESERVAS_KEY) || '[]'); }
+            catch (err) { return []; }
+        }
+        function setMisReservas(lista) {
+            try { localStorage.setItem(MIS_RESERVAS_KEY, JSON.stringify(lista)); } catch (err) {}
+            actualizarBadgeMisReservas();
+        }
+        function actualizarBadgeMisReservas() {
+            const badge = document.getElementById('badge-reservas');
+            const lista = getMisReservas();
+            if (lista.length > 0) {
+                badge.textContent = lista.length;
+                badge.style.display = 'inline-flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        function agregarMiReserva(reserva) {
+            const lista = getMisReservas();
+            lista.push(reserva);
+            setMisReservas(lista);
+        }
+        function quitarMiReserva(id) {
+            const lista = getMisReservas().filter(r => r.id !== id);
+            setMisReservas(lista);
+        }
+
+        function abrirModalReserva() {
             tokenAudio++;
             detenerTodos();
-            setTimeout(() => {
-                try {
-                    audioError.currentTime = 0;
-                    audioError.play().catch(() => {});
-                } catch (err) {}
-            }, 30);
+            modalReserva.classList.add('activo');
+            bloquearScroll();
+            _focusables = Array.from(modalReserva.querySelectorAll('input, select, button, [tabindex]:not([tabindex="-1"])'));
+            setTimeout(() => { if (_focusables[0]) _focusables[0].focus(); }, 100);
+            cargarDatosCliente();
+            actualizarEstadoBoton();
+            cerrarTodosLosPaneles();
+            iniciarTimerRefresh();
+
+            const tituloModal = document.getElementById('modal-titulo');
+            if (_reservaParaReemplazar) {
+                tituloModal.textContent = 'Cambiar cita';
+            } else {
+                tituloModal.textContent = 'Reserva tu cita';
+            }
+
+            if (valorFecha) {
+                cargarReservasFecha(valorFecha);
+                suscribirFechaTiempoReal(valorFecha);
+                renderHoraGrid();
+            }
         }
 
-        // 🔊 Reproduce el audio de confirmación y ejecuta callback al terminar
+        function cerrarModalReserva() {
+            tokenAudio++;
+            detenerTodos();
+            cancelarConfirmacion();
+            try { audioOcupado.pause(); audioOcupado.currentTime = 0; } catch (e) {}
+            try { audioCitaModificada.pause(); audioCitaModificada.currentTime = 0; } catch (e) {}
+            try { audioReservaActual.pause(); audioReservaActual.currentTime = 0; } catch (e) {}
+            try { audioSinCitasCambio.pause(); audioSinCitasCambio.currentTime = 0; } catch (e) {}
+            try { audioReservaCancelada.pause(); audioReservaCancelada.currentTime = 0; } catch (e) {}
+            _ocupadoSonando = false;
+            _ocupadoUltimoPlay = 0;
+            _reservaParaReemplazar = null;
+            _audioSinCitasReproducido = false;
+
+            detenerTimerRefresh();
+            desuscribirFecha();
+
+            modalReserva.classList.remove('activo');
+            desbloquearScroll();
+            reservaPropiaEnCurso = false;
+            horarioOcupado = false;
+            cerrarTodosLosPaneles();
+            campoHora.classList.remove('campo-hora-pasado');
+            horaGrid.classList.remove('sin-citas');
+            [selectorServicioBtn, selectorFechaBtn, selectorHoraBtn, campoNombre, campoApellido1, campoApellido2, campoNota].forEach(el => {
+                el.classList.remove('confirmado', 'falta', 'ocupado');
+            });
+            ['servicio', 'fecha', 'hora', 'nombre', 'apellido1', 'apellido2'].forEach(ocultarError);
+
+            const tituloModal = document.getElementById('modal-titulo');
+            if (tituloModal) tituloModal.textContent = 'Reserva tu cita';
+        }
+
+        document.getElementById('btn-abrir-reserva').addEventListener('click', abrirModalReserva);
+        document.getElementById('btn-cerrar-modal').addEventListener('click', cerrarModalReserva);
+        modalReserva.addEventListener('click', (e) => { if (e.target === modalReserva) cerrarModalReserva(); });
+
+        modalReserva.addEventListener('keydown', (e) => {
+            if (!modalReserva.classList.contains('activo')) return;
+            if (e.key === 'Escape') {
+                if (selectorServicioPanel.classList.contains('abierto') || selectorFechaPanel.classList.contains('abierto') || selectorHoraPanel.classList.contains('abierto')) {
+                    cerrarTodosLosPaneles();
+                } else {
+                    cerrarModalReserva();
+                }
+                return;
+            }
+            if (e.key !== 'Tab' || !_focusables.length) return;
+            const first = _focusables[0];
+            const last = _focusables[_focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+
+        document.getElementById('form-reserva').addEventListener('submit', confirmarCita);
+
+        function camposCompletos() {
+            return (
+                valorServicio && valorFecha && valorHora &&
+                campoNombre.value.trim() && campoApellido1.value.trim() &&
+                !horarioOcupado
+            );
+        }
+        function actualizarEstadoBoton() {
+            btnConfirmar.classList.toggle('completo', !!camposCompletos());
+        }
+
+        [campoNombre, campoApellido1, campoApellido2].forEach(el => {
+            el.addEventListener('input', () => { el.classList.remove('falta'); actualizarEstadoBoton(); });
+            el.addEventListener('change', () => { el.classList.remove('falta'); actualizarEstadoBoton(); });
+        });
+
+        // ===== AUDIO DE CONFIRMACIÓN (RESERVA NUEVA) =====
         function reproducirConfirmacionYDespues(callback) {
             tokenAudio++;
             detenerTodos();
-
+            cancelarConfirmacion();
             let yaEjecutado = false;
             const ejecutarCallback = () => {
                 if (yaEjecutado) return;
                 yaEjecutado = true;
-                audioConfirmacion.removeEventListener('ended', ejecutarCallback);
-                audioConfirmacion.removeEventListener('error', ejecutarCallback);
+                cancelarConfirmacion();
                 if (typeof callback === 'function') callback();
             };
-
-            audioConfirmacion.addEventListener('ended', ejecutarCallback);
-            audioConfirmacion.addEventListener('error', ejecutarCallback);
-
+            _confirmEndHandler = ejecutarCallback;
+            audioConfirmacion.addEventListener('ended', _confirmEndHandler);
+            audioConfirmacion.addEventListener('error', _confirmEndHandler);
             setTimeout(() => {
                 try {
+                    if (audioConfirmacion.readyState === 0) audioConfirmacion.load();
                     audioConfirmacion.currentTime = 0;
                     const promesa = audioConfirmacion.play();
-                    if (promesa && typeof promesa.catch === 'function') {
-                        promesa.catch(() => {
-                            // Si el navegador bloquea el play, redirigimos igual
-                            ejecutarCallback();
-                        });
-                    }
-                } catch (err) {
-                    ejecutarCallback();
-                }
+                    if (promesa && typeof promesa.catch === 'function') promesa.catch(() => ejecutarCallback());
+                } catch (err) { ejecutarCallback(); }
             }, 30);
+            _confirmTimeout = setTimeout(ejecutarCallback, 20000);
+        }
 
-            // Seguridad extra: si por alguna razón el audio dura demasiado o no dispara ended
-            const duracionSegura = (isFinite(audioConfirmacion.duration) && audioConfirmacion.duration > 0)
-                ? (audioConfirmacion.duration * 1000 + 1500)
-                : 8000;
-            setTimeout(ejecutarCallback, duracionSegura);
+        // ===== AUDIO DE CONFIRMACIÓN (CITA MODIFICADA) =====
+        function reproducirConfirmacionModificadaYDespues(callback) {
+            tokenAudio++;
+            detenerTodos();
+            cancelarConfirmacion();
+            let yaEjecutado = false;
+            const ejecutarCallback = () => {
+                if (yaEjecutado) return;
+                yaEjecutado = true;
+                cancelarConfirmacion();
+                if (typeof callback === 'function') callback();
+            };
+            _confirmModEndHandler = ejecutarCallback;
+            audioCitaModificada.addEventListener('ended', _confirmModEndHandler);
+            audioCitaModificada.addEventListener('error', _confirmModEndHandler);
+            setTimeout(() => {
+                try {
+                    if (audioCitaModificada.readyState === 0) audioCitaModificada.load();
+                    audioCitaModificada.currentTime = 0;
+                    const promesa = audioCitaModificada.play();
+                    if (promesa && typeof promesa.catch === 'function') promesa.catch(() => ejecutarCallback());
+                } catch (err) { ejecutarCallback(); }
+            }, 30);
+            _confirmTimeout = setTimeout(ejecutarCallback, 20000);
         }
 
         async function confirmarCita(e) {
             e.preventDefault();
+            cancelarConfirmacion();
+
+            if (!_reservaParaReemplazar && !permitirReserva()) {
+                reproducirNotificacion(audioMuchasReservas);
+                return;
+            }
 
             const faltantes = [];
-            if (!campoServicio.value) faltantes.push(campoServicio);
-            if (!campoFecha.value) faltantes.push(campoFecha);
-            if (!campoHora.value) faltantes.push(campoHora);
+            if (!valorServicio) faltantes.push(selectorServicioBtn);
+            if (!valorFecha) faltantes.push(selectorFechaBtn);
+            if (!valorHora) faltantes.push(selectorHoraBtn);
             if (!campoNombre.value.trim()) faltantes.push(campoNombre);
+            if (!campoApellido1.value.trim()) faltantes.push(campoApellido1);
 
             if (faltantes.length > 0) {
                 faltantes.forEach(el => el.classList.add('falta'));
@@ -1268,7 +2825,23 @@
                 void btnConfirmar.offsetWidth;
                 btnConfirmar.classList.add('shake');
                 setTimeout(() => btnConfirmar.classList.remove('shake'), 400);
-                reproducirError();
+
+                const faltaHora = !valorHora;
+                const slots = valorFecha && valorServicio ? generarSlots(valorFecha) : [];
+                const haySlotUtil = slots.some(s => s.disponible && !bloqueYaPaso(valorFecha, s.hora));
+
+                if (faltaHora && slots.length > 0 && !haySlotUtil) {
+                    if (_reservaParaReemplazar) {
+                        reproducirNotificacion(audioSinCitasCambio);
+                    } else {
+                        reproducirNotificacion(audioSinCitas);
+                    }
+                } else {
+                    reproducirError();
+                }
+
+                setTimeout(scrollAlPrimerError, 50);
+                registrarIntentoFallido();
                 return;
             }
 
@@ -1277,105 +2850,320 @@
                 void btnConfirmar.offsetWidth;
                 btnConfirmar.classList.add('shake');
                 setTimeout(() => btnConfirmar.classList.remove('shake'), 400);
-                reproducirAudioOcupado();
+                reproducirAudioOcupadoSuave();
+                registrarIntentoFallido();
                 return;
             }
 
             const fb = window.__firebase;
+            const reservaAnterior = _reservaParaReemplazar;
 
-            const lanzarConfirmacion = () => {
-                [campoServicio, campoFecha, campoHora, campoNombre, campoNota].forEach(el => {
+            const lanzarConfirmacion = (idFinal) => {
+                [selectorServicioBtn, selectorFechaBtn, selectorHoraBtn, campoNombre, campoApellido1, campoApellido2, campoNota].forEach(el => {
                     el.classList.remove('ocupado', 'falta');
                     el.classList.add('confirmado');
                 });
-                // Reproduce el audio y al terminar abre WhatsApp
-                reproducirConfirmacionYDespues(() => {
-                    enviarWhatsApp();
-                });
+                guardarDatosCliente();
+
+                const reservaActual = {
+                    id: idFinal || `${valorFecha}_${valorHora}`,
+                    fecha: valorFecha,
+                    hora: valorHora,
+                    servicio: valorServicio
+                };
+                if (reservaAnterior) {
+                    quitarMiReserva(reservaAnterior.id);
+                }
+                agregarMiReserva(reservaActual);
+
+                if (reservaAnterior) {
+                    reproducirConfirmacionModificadaYDespues(() => { enviarWhatsApp(reservaAnterior); });
+                } else {
+                    reproducirConfirmacionYDespues(() => { enviarWhatsApp(reservaAnterior); });
+                }
             };
 
-            if (!fb) {
-                lanzarConfirmacion();
-                return;
-            }
+            if (!fb) { lanzarConfirmacion(); return; }
 
             reservaPropiaEnCurso = true;
-            desuscribirListener();
 
             try {
-                const { db, ref, runTransaction } = fb;
-                const fecha = campoFecha.value;
-                const hora = campoHora.value;
+                const { db, ref, runTransaction, remove, get, set } = fb;
+                const fecha = valorFecha;
+                const hora = valorHora;
                 const slotRef = ref(db, `reservas/${fecha}/${hora}`);
+                const nombreCompleto = [
+                    campoNombre.value.trim(),
+                    campoApellido1.value.trim(),
+                    campoApellido2.value.trim()
+                ].filter(Boolean).join(' ');
 
-                let exito = false;
-                await runTransaction(slotRef, (currentData) => {
-                    if (currentData === null) {
-                        exito = true;
-                        return {
-                            nombre: campoNombre.value.trim(),
-                            servicio: campoServicio.value,
-                            nota: campoNota.value.trim() || '',
-                            creado: Date.now()
-                        };
-                    } else {
-                        exito = false;
-                        return;
+                btnConfirmar.classList.add('loading');
+
+                let datosPrevios = null;
+                if (reservaAnterior) {
+                    try {
+                        const prevSnap = await get(ref(db, `reservas/${reservaAnterior.fecha}/${reservaAnterior.hora}`));
+                        if (prevSnap.exists()) datosPrevios = prevSnap.val();
+                    } catch (err) {}
+                }
+
+                const payload = {
+                    nombre: nombreCompleto,
+                    nombrePila: campoNombre.value.trim(),
+                    apellido1: campoApellido1.value.trim(),
+                    apellido2: campoApellido2.value.trim() || '',
+                    servicio: valorServicio,
+                    nota: campoNota.value.trim() || '',
+                    creado: (datosPrevios && datosPrevios.creado) || Date.now(),
+                    editado: reservaAnterior ? Date.now() : null
+                };
+
+                const txPromise = runTransaction(slotRef, (currentData) => {
+                    const esMismoSlotAnterior =
+                        reservaAnterior &&
+                        reservaAnterior.fecha === fecha &&
+                        reservaAnterior.hora === hora;
+
+                    if (currentData === null || esMismoSlotAnterior) {
+                        return payload;
                     }
+                    return currentData;
                 });
+                const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000));
+                const resultado = await Promise.race([txPromise, timeoutPromise]);
+                btnConfirmar.classList.remove('loading');
 
-                if (!exito) {
+                const val = resultado && resultado.snapshot ? resultado.snapshot.val() : null;
+                const esMia = val && val.nombre === nombreCompleto && val.servicio === valorServicio;
+
+                if (!esMia) {
                     reservaPropiaEnCurso = false;
                     horarioOcupado = true;
-                    campoHora.classList.add('ocupado');
+                    selectorHoraBtn.classList.add('falta');
+                    mostrarError('hora', 'Este horario acaba de ocuparse');
                     actualizarEstadoBoton();
                     btnConfirmar.classList.remove('shake');
                     void btnConfirmar.offsetWidth;
                     btnConfirmar.classList.add('shake');
                     setTimeout(() => btnConfirmar.classList.remove('shake'), 400);
-                    reproducirAudioOcupado();
-                    suscribirFechaSeleccionada();
+                    reproducirAudioOcupadoSuave();
+                    registrarIntentoFallido();
                     return;
                 }
+
+                if (
+                    reservaAnterior &&
+                    !(reservaAnterior.fecha === fecha && reservaAnterior.hora === hora)
+                ) {
+                    await remove(ref(db, `reservas/${reservaAnterior.fecha}/${reservaAnterior.hora}`));
+                }
+
+                await set(slotRef, payload);
             } catch (err) {
                 console.warn('Error guardando reserva:', err);
+                btnConfirmar.classList.remove('loading');
                 reservaPropiaEnCurso = false;
+                registrarIntentoFallido();
+                return;
             }
 
-            lanzarConfirmacion();
+            lanzarConfirmacion(`${valorFecha}_${valorHora}`);
         }
 
-        function enviarWhatsApp() {
-            [campoServicio, campoFecha, campoHora, campoNombre].forEach(el => el.classList.remove('falta'));
-
-            const [year, month, day] = campoFecha.value.split('-');
-            const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-            const fechaLegible = `${parseInt(day)} de ${meses[parseInt(month) - 1]} de ${year}`;
-            const horaAmigable = formatoHora12(campoHora.value);
-
+        function enviarWhatsApp(reservaAnterior = null) {
+            [selectorServicioBtn, selectorFechaBtn, selectorHoraBtn, campoNombre, campoApellido1].forEach(el => el.classList.remove('falta'));
+            const fechaLegible = formatoFechaLegible(valorFecha);
+            const horaAmigable = formatoHora12(valorHora);
             const hoy = new Date();
-            const diaEmision = String(hoy.getDate()).padStart(2, '0');
-            const mesEmision = String(hoy.getMonth() + 1).padStart(2, '0');
-            const anioEmision = hoy.getFullYear();
-            const fechaEmision = `${diaEmision}/${mesEmision}/${anioEmision}`;
+            const fechaEmision = `${String(hoy.getDate()).padStart(2,'0')}/${String(hoy.getMonth()+1).padStart(2,'0')}/${hoy.getFullYear()}`;
+
+            const nombreCompleto = [
+                campoNombre.value.trim(),
+                campoApellido1.value.trim(),
+                campoApellido2.value.trim()
+            ].filter(Boolean).join(' ');
 
             let mensaje = '';
+            if (reservaAnterior) {
+                mensaje += `🔄 CAMBIO DE RESERVA\n`;
+                mensaje += `Anterior:  ${formatoFechaLegible(reservaAnterior.fecha)} - ${formatoHora12(reservaAnterior.hora)}\n\n`;
+            }
             mensaje += `Fecha de emisión: ${fechaEmision}\n\n`;
-            mensaje += `Nombre:    ${campoNombre.value.trim()}\n`;
-            mensaje += `Servicio:  ${campoServicio.value}\n`;
+            mensaje += `Nombre:    ${nombreCompleto}\n`;
+            mensaje += `Servicio:  ${valorServicio}\n`;
             mensaje += `Fecha:     ${fechaLegible}\n`;
             mensaje += `Hora:      ${horaAmigable}\n`;
             if (campoNota.value.trim()) mensaje += `Nota:      ${campoNota.value.trim()}\n`;
 
             const link = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(mensaje)}`;
-            window.open(link, '_blank');
 
+            if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                window.location.href = link;
+            } else {
+                const a = document.createElement('a');
+                a.href = link;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
             cerrarModalReserva();
         }
 
-        window.addEventListener('firebase-ready', () => {
-            console.log('Firebase listo ✅');
+        // ===== MODAL MIS RESERVAS =====
+        const modalMisReservas = document.getElementById('modal-mis-reservas');
+        const btnMisReservas = document.getElementById('btn-mis-reservas');
+        const btnCerrarMisReservas = document.getElementById('btn-cerrar-mis-reservas');
+        const misReservasLista = document.getElementById('mis-reservas-lista');
+
+        function abrirMisReservas() {
+            actualizarBadgeMisReservas();
+            renderMisReservas();
+            modalMisReservas.classList.add('activo');
+            bloquearScroll();
+        }
+        function cerrarMisReservas() {
+            modalMisReservas.classList.remove('activo');
+            desbloquearScroll();
+        }
+        function renderMisReservas() {
+            const lista = getMisReservas();
+            misReservasLista.innerHTML = '';
+
+            if (lista.length === 0) {
+                misReservasLista.innerHTML = '<div class="mis-reservas-vacio">No tienes reservas guardadas todavía</div>';
+                return;
+            }
+
+            lista.sort((a, b) => {
+                const fa = `${a.fecha}_${a.hora}`;
+                const fb = `${b.fecha}_${b.hora}`;
+                return fa.localeCompare(fb);
+            });
+
+            lista.forEach(r => {
+                const item = document.createElement('div');
+                item.className = 'mis-reservas-item';
+                item.innerHTML = `
+                    <div class="mr-servicio">${r.servicio}</div>
+                    <div class="mr-fila">
+                        <span class="mr-label">Fecha</span>
+                        <span class="mr-valor">${formatoFechaLegible(r.fecha)}</span>
+                    </div>
+                    <div class="mr-fila">
+                        <span class="mr-label">Hora</span>
+                        <span class="mr-valor">${formatoHora12(r.hora)}</span>
+                    </div>
+                    <div class="mr-botones">
+                        <button class="mr-btn cambiar" data-action="cambiar" data-id="${r.id}">
+                            <i class="fas fa-exchange-alt"></i> Cambiar
+                        </button>
+                        <button class="mr-btn cancelar" data-action="cancelar" data-id="${r.id}">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                `;
+                misReservasLista.appendChild(item);
+            });
+
+            misReservasLista.querySelectorAll('.mr-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const accion = btn.dataset.action;
+                    const id = btn.dataset.id;
+                    if (accion === 'cancelar') cancelarMiReserva(id);
+                    else if (accion === 'cambiar') cambiarMiReserva(id);
+                });
+            });
+        }
+
+        function cancelarMiReserva(id) {
+            const lista = getMisReservas();
+            const reserva = lista.find(r => r.id === id);
+            if (!reserva) return;
+
+            mostrarConfirm(
+                '¿Cancelar reserva?',
+                `${reserva.servicio} el ${formatoFechaLegible(reserva.fecha)} a las ${formatoHora12(reserva.hora)}`,
+                async () => {
+                    const fb = window.__firebase;
+                    if (fb) {
+                        try {
+                            const { db, ref, remove } = fb;
+                            await remove(ref(db, `reservas/${reserva.fecha}/${reserva.hora}`));
+                        } catch (err) {
+                            console.warn('Error cancelando en Firebase:', err);
+                            mostrarToast('No se pudo cancelar en el servidor', 'error');
+                            return;
+                        }
+                    }
+                    quitarMiReserva(id);
+                    reproducirNotificacion(audioReservaCancelada);
+                    renderMisReservas();
+                    if (valorFecha === reserva.fecha) {
+                        cargarReservasFecha(reserva.fecha);
+                    }
+                }
+            );
+        }
+
+        function cambiarMiReserva(id) {
+            const lista = getMisReservas();
+            const reserva = lista.find(r => r.id === id);
+            if (!reserva) return;
+
+            cerrarMisReservas();
+            _reservaParaReemplazar = reserva;
+            _audioSinCitasReproducido = false;
+
+            valorServicio = reserva.servicio;
+            valorFecha = reserva.fecha;
+            valorHora = '';
+
+            selectorServicioValor.textContent = reserva.servicio;
+            selectorServicioValor.classList.remove('placeholder');
+            document.querySelectorAll('.selector-servicio-item').forEach(i => {
+                i.classList.toggle('activo', i.dataset.value === reserva.servicio);
+            });
+
+            selectorFechaValor.textContent = formatoFechaLegible(reserva.fecha);
+            selectorFechaValor.classList.remove('placeholder');
+
+            selectorHoraValor.textContent = 'Elige hora';
+            selectorHoraValor.classList.add('placeholder');
+            horarioOcupado = false;
+
+            _reservasFechaActual = {};
+            abrirModalReserva();
+
+            const fb = window.__firebase;
+            if (fb) {
+                const { db, ref, get } = fb;
+                get(ref(db, `reservas/${reserva.fecha}`)).then(snapshot => {
+                    _reservasFechaActual = snapshot.exists() ? snapshot.val() : {};
+                    renderHoraGrid();
+                    marcarDiasOcupados();
+                }).catch(() => {});
+            } else {
+                renderHoraGrid();
+            }
+
+            setTimeout(() => {
+                reproducirNotificacion(audioNuevaHora);
+            }, 300);
+        }
+
+        btnMisReservas.addEventListener('click', abrirMisReservas);
+        btnCerrarMisReservas.addEventListener('click', cerrarMisReservas);
+        modalMisReservas.addEventListener('click', (e) => { if (e.target === modalMisReservas) cerrarMisReservas(); });
+        modalMisReservas.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarMisReservas();
         });
+
+        // ===== INIT =====
+        actualizarBadgeMisReservas();
+        window.addEventListener('firebase-ready', () => { console.log('Firebase listo ✅'); });
     </script>
 
 </body>
