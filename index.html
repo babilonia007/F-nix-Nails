@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#000000">
     <title>Fénix Nails | Catálogo</title>
+
+    <!-- ===== OPEN GRAPH (vista previa al compartir en WhatsApp, Facebook, etc.) ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fénix Nails | Catálogo">
+    <meta property="og:description" content="Reserva tu cita de uñas y pies. Diseños elegantes y atención personalizada.">
+    <meta property="og:image" content="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798597718/kkotx7qmj0tyanmladsj.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fénix Nails - Catálogo de uñas y pies">
+    <meta property="og:url" content="https://fenixnails.com">
+    <meta property="og:site_name" content="Fénix Nails">
+
+    <!-- ===== TWITTER / X ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fénix Nails | Catálogo">
+    <meta name="twitter:description" content="Reserva tu cita de uñas y pies. Diseños elegantes y atención personalizada.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798597718/kkotx7qmj0tyanmladsj.png">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -1268,18 +1286,24 @@
             animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
         }
 
+        /* LOGO EN FOOTER */
         footer .footer-logo {
-            font-family: 'Great Vibes', cursive;
-            font-weight: 400;
-            font-size: 2.4rem;
-            margin-bottom: 0.6rem;
-            color: var(--blanco);
-            line-height: 1;
             display: inline-block;
-            transition: color 0.3s ease, transform 0.3s ease;
+            margin-bottom: 0.6rem;
+            line-height: 1;
+            transition: transform 0.3s ease;
         }
-
-        footer .footer-logo:hover { color: var(--plata); transform: scale(1.05); }
+        footer .footer-logo img {
+            display: block;
+            width: clamp(140px, 18vw, 200px);
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+            transition: transform 0.3s ease;
+        }
+        footer .footer-logo:hover img {
+            transform: scale(1.05);
+        }
 
         footer .social-icons { margin: 0.4rem 0 0.2rem; }
 
@@ -1308,7 +1332,7 @@
             .visor .nav.anterior { left: 8px; }
             .visor .nav.siguiente { right: 8px; }
             .visor .cerrar { width: 40px; height: 40px; }
-            footer .footer-logo { font-size: 1.9rem; }
+            footer .footer-logo img { width: clamp(120px, 40vw, 160px); }
             .modal-contenido, .mis-reservas-contenido { padding: 2rem 1.6rem 1.8rem; border-radius: 16px; }
             .modal-form { gap: 1.2rem; }
             .modal-fila { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -1377,7 +1401,9 @@
     </div>
 
     <footer>
-        <div class="footer-logo">Fénix Nails</div>
+        <div class="footer-logo">
+            <img src="https://res.cloudinary.com/dymmyqlfw/image/upload/v1798597425/ihqkmttn6qtv6wobc3at.png" alt="Fénix Nails">
+        </div>
 
         <div class="social-icons">
             <a href="https://www.instagram.com/ade_sc_07?jplx=azFwdW8xczZwYzd2" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
